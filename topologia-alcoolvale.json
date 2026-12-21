@@ -1,0 +1,746 @@
+{
+  "nodes": [
+    {
+      "id": "utm",
+      "name": "UTM / Firewall",
+      "model": "Gateway Terceiros",
+      "type": "gateway",
+      "ip": "Gateway Principal",
+      "fw": "-",
+      "uptime": "-",
+      "x": 385,
+      "y": 482,
+      "ports": 0,
+      "sfp": 0
+    },
+    {
+      "id": "sw_core",
+      "name": "Switch_Core_DC",
+      "model": "USW 24 G2",
+      "type": "switch",
+      "ip": "192.168.2.56",
+      "fw": "7.5.15",
+      "uptime": "3d 22h 43m",
+      "x": 578,
+      "y": 484,
+      "ports": 24,
+      "sfp": 2
+    },
+    {
+      "id": "sw_fibra",
+      "name": "Switch_Fibra_DC",
+      "model": "USW Aggregation",
+      "type": "agg",
+      "ip": "192.168.2.29",
+      "fw": "7.5.15",
+      "uptime": "3d 22h 43m",
+      "x": 580,
+      "y": 665,
+      "ports": 0,
+      "sfp": 8
+    },
+    {
+      "id": "ap_ti",
+      "name": "AP_TI_ADMINISTRAÇÃO",
+      "model": "UAP AC LR",
+      "type": "ap",
+      "ip": "192.168.2.72",
+      "fw": "6.8.2",
+      "uptime": "3d 22h 43m",
+      "x": 1026,
+      "y": 507
+    },
+    {
+      "id": "ap_rh",
+      "name": "AP_RH_ADMINISTRAÇÃO",
+      "model": "UAP AC LR",
+      "type": "ap",
+      "ip": "192.168.2.227",
+      "fw": "6.8.2",
+      "uptime": "3d 22h 42m",
+      "x": 750,
+      "y": 515
+    },
+    {
+      "id": "ap_dir",
+      "name": "AP_DIRETORIA",
+      "model": "U7 Pro",
+      "type": "ap",
+      "ip": "192.168.2.186",
+      "fw": "8.7.11",
+      "uptime": "3d 22h 43m",
+      "x": 891,
+      "y": 510
+    },
+    {
+      "id": "sw_ref",
+      "name": "Switch_Refeitorio_DGT",
+      "model": "USW 24 G2",
+      "type": "switch",
+      "ip": "192.168.2.235",
+      "fw": "7.5.15",
+      "uptime": "3h 25m",
+      "x": 583,
+      "y": 248,
+      "ports": 24,
+      "sfp": 2
+    },
+    {
+      "id": "ap_ref",
+      "name": "AP_REFEITORIO",
+      "model": "U6 Pro",
+      "type": "ap",
+      "ip": "192.168.2.161",
+      "fw": "6.8.2",
+      "uptime": "3h 25m",
+      "x": 471,
+      "y": 247
+    },
+    {
+      "id": "sw_pcm",
+      "name": "INDUSTRIA_Switch_PCM",
+      "model": "USW 24 G2",
+      "type": "switch",
+      "ip": "192.168.2.11",
+      "fw": "7.5.15",
+      "uptime": "8h 26m",
+      "x": 908,
+      "y": 128,
+      "ports": 24,
+      "sfp": 2
+    },
+    {
+      "id": "sw_auto",
+      "name": "INDUSTRIA_Switch_Automação",
+      "model": "USW 24 G2",
+      "type": "switch",
+      "ip": "192.168.2.226",
+      "fw": "7.5.15",
+      "uptime": "3h 25m",
+      "x": 1525,
+      "y": 130,
+      "ports": 24,
+      "sfp": 2
+    },
+    {
+      "id": "sw_sesmt",
+      "name": "Switch_Sesmt",
+      "model": "USW 24 PoE",
+      "type": "switch",
+      "ip": "192.168.2.25",
+      "fw": "7.5.15",
+      "uptime": "3d 22h 42m",
+      "x": 322,
+      "y": 1,
+      "ports": 24,
+      "sfp": 2
+    },
+    {
+      "id": "ap_sesmt",
+      "name": "AP_SESMT",
+      "model": "U7 Pro",
+      "type": "ap",
+      "ip": "192.168.2.16",
+      "fw": "8.7.11",
+      "uptime": "3d 22h 41m",
+      "x": 327,
+      "y": 53
+    },
+    {
+      "id": "sw_ba_nova",
+      "name": "Switch_Ba_Nova",
+      "model": "USW 24 G2",
+      "type": "switch",
+      "ip": "192.168.2.232",
+      "fw": "7.5.15",
+      "uptime": "7d 11h 31m",
+      "x": 574,
+      "y": 1425,
+      "ports": 24,
+      "sfp": 2
+    },
+    {
+      "id": "sw_ba_ant",
+      "name": "Switch_Ba_Antiga",
+      "model": "USW 24 G2",
+      "type": "switch",
+      "ip": "192.168.2.229",
+      "fw": "7.5.15",
+      "uptime": "3d 22h 42m",
+      "x": 869,
+      "y": 735,
+      "ports": 24,
+      "sfp": 2
+    },
+    {
+      "id": "ap_ba_ant",
+      "name": "AP_BA_ANTIGA",
+      "model": "U7 Pro",
+      "type": "ap",
+      "ip": "192.168.2.190",
+      "fw": "8.7.11",
+      "uptime": "3d 22h 42m",
+      "x": 990,
+      "y": 733
+    },
+    {
+      "id": "sw_sup",
+      "name": "Switch_Suprimentos",
+      "model": "USW 24 G2",
+      "type": "switch",
+      "ip": "192.168.2.233",
+      "fw": "7.5.10",
+      "uptime": "3d 22h 42m",
+      "x": 1296,
+      "y": 1046,
+      "ports": 24,
+      "sfp": 2
+    },
+    {
+      "id": "ap_pcm_agr",
+      "name": "AP_PCM_AGR",
+      "model": "UAP AC LR",
+      "type": "ap",
+      "ip": "192.168.2.96",
+      "fw": "6.8.2",
+      "uptime": "3h 25m",
+      "x": 1415,
+      "y": 1009
+    },
+    {
+      "id": "ap_sup",
+      "name": "AP_SUPRIMENTOS",
+      "model": "U6 Pro",
+      "type": "ap",
+      "ip": "192.168.2.141",
+      "fw": "6.8.2",
+      "uptime": "3h 25m",
+      "x": 1348,
+      "y": 1089
+    },
+    {
+      "id": "sw_transp",
+      "name": "Switch_Transporte",
+      "model": "USW 24 G2",
+      "type": "switch",
+      "ip": "192.168.2.108",
+      "fw": "7.5.10",
+      "uptime": "3d 22h 43m",
+      "x": 1049,
+      "y": 1190,
+      "ports": 24,
+      "sfp": 2
+    },
+    {
+      "id": "ap_coa",
+      "name": "AP_COA",
+      "model": "U7 Pro",
+      "type": "ap",
+      "ip": "192.168.2.238",
+      "fw": "8.7.11",
+      "uptime": "3d 22h 43m",
+      "x": 1163,
+      "y": 1217
+    },
+    {
+      "id": "sw_port",
+      "name": "Switch_Portaria",
+      "model": "USW 24 PoE",
+      "type": "switch",
+      "ip": "192.168.2.48",
+      "fw": "7.5.10",
+      "uptime": "3d 22h 42m",
+      "x": 94,
+      "y": 1012,
+      "ports": 24,
+      "sfp": 2,
+      "warn": "Porta 22: alta taxa de pacotes descartados (19:04)"
+    },
+    {
+      "id": "ap_port",
+      "name": "AP_PORTARIA",
+      "model": "U6 LR",
+      "type": "ap",
+      "ip": "192.168.2.81",
+      "fw": "6.7.57",
+      "uptime": "3d 22h 41m",
+      "x": 45,
+      "y": 936
+    },
+    {
+      "id": "sw_posto",
+      "name": "Switch_Posto",
+      "model": "USW 24 PoE",
+      "type": "switch",
+      "ip": "192.168.2.28",
+      "fw": "7.5.10",
+      "uptime": "3h 4m",
+      "x": -176,
+      "y": 1289,
+      "ports": 24,
+      "sfp": 2,
+      "warn": "Queda breve registrada às 16:56 (reconectado às 16:58)"
+    },
+    {
+      "id": "ap_calda",
+      "name": "AP_CALDA_PRONTA",
+      "model": "UAP AC LR",
+      "type": "ap",
+      "ip": "192.168.80.8",
+      "fw": "6.8.2",
+      "uptime": "3h 24m",
+      "x": 1374,
+      "y": 617
+    },
+    {
+      "id": "ap_alm",
+      "name": "AP_ALM_IND",
+      "model": "U6 LR",
+      "type": "ap",
+      "ip": "192.168.80.11",
+      "fw": "6.7.57",
+      "uptime": "3d 22h 40m",
+      "x": 2103,
+      "y": 167,
+      "warn": "Uplink operando em FE (100 Mbps) em vez de GbE"
+    },
+    {
+      "id": "ap_posto",
+      "name": "AP_POSTO",
+      "model": "U7 Pro",
+      "type": "ap",
+      "ip": "192.168.80.16",
+      "fw": "8.7.11",
+      "uptime": "3h 4m",
+      "x": -66,
+      "y": 1319
+    },
+    {
+      "id": "ap_pcm_ind",
+      "name": "AP_PCM_IND",
+      "model": "U7 Pro",
+      "type": "ap",
+      "ip": "192.168.80.17",
+      "fw": "8.7.11",
+      "uptime": "8h 25m",
+      "x": 982,
+      "y": 172
+    },
+    {
+      "id": "sw_bkp5",
+      "name": "SwitchUbntBKP05",
+      "model": "USW 24 G2",
+      "type": "switch",
+      "ip": "192.168.2.236",
+      "fw": "Atualizado",
+      "uptime": "-",
+      "x": 2096,
+      "y": 824,
+      "ports": 24,
+      "sfp": 2,
+      "baseOffline": true
+    },
+    {
+      "id": "sw_bkp6",
+      "name": "SwitchUbntBKP06",
+      "model": "USW 24 G2",
+      "type": "switch",
+      "ip": "192.168.2.237",
+      "fw": "Atualizado",
+      "uptime": "-",
+      "x": 2099,
+      "y": 898,
+      "ports": 24,
+      "sfp": 2,
+      "baseOffline": true
+    },
+    {
+      "id": "n_1797379992163",
+      "name": "Calda Pronta",
+      "type": "switch",
+      "model": "USW 24 G2",
+      "ip": "192.168.2.XX",
+      "fw": "-",
+      "uptime": "Novo",
+      "x": 1305,
+      "y": 575,
+      "ports": 24,
+      "sfp": 2
+    },
+    {
+      "id": "n_1797382255355",
+      "name": "Switch Vestiario",
+      "type": "switch",
+      "model": "USW 24 G2",
+      "ip": "192.168.2.x",
+      "fw": "-",
+      "uptime": "Novo",
+      "x": 114,
+      "y": 222,
+      "ports": 24,
+      "sfp": 2
+    },
+    {
+      "id": "n_1797383142034",
+      "name": "Switch_Alm_Ind",
+      "type": "switch",
+      "model": "USW 24 G2",
+      "ip": "192.168.2.x",
+      "fw": "-",
+      "uptime": "Novo",
+      "x": 1991,
+      "y": 130,
+      "ports": 24,
+      "sfp": 2
+    },
+    {
+      "id": "n_1797419139984",
+      "name": "Herbicida",
+      "type": "switch",
+      "model": "USW 24 G2",
+      "ip": "192.168.2.XX",
+      "fw": "-",
+      "uptime": "Novo",
+      "x": 1775,
+      "y": 584,
+      "ports": 24,
+      "sfp": 2
+    },
+    {
+      "id": "n_1797422118746",
+      "name": "Switch Intelbras",
+      "type": "switch",
+      "model": "2404",
+      "ip": "192.168.2.XX",
+      "fw": "-",
+      "uptime": "Novo",
+      "x": 908,
+      "y": 397,
+      "ports": 24,
+      "sfp": 2
+    },
+    {
+      "id": "n_1797422613614",
+      "name": "Vinhaça",
+      "type": "edge",
+      "model": "USW 24 G2",
+      "ip": "192.168.2.15",
+      "fw": "-",
+      "uptime": "Novo",
+      "x": 2017,
+      "y": -14,
+      "ports": 24,
+      "sfp": 0
+    },
+    {
+      "id": "n_1797422740150",
+      "name": "Chacara",
+      "type": "edge",
+      "model": "USW 24 G2",
+      "ip": "192.168.2.XX",
+      "fw": "-",
+      "uptime": "Novo",
+      "x": 2282,
+      "y": -70,
+      "ports": 24,
+      "sfp": 0
+    }
+  ],
+  "links": [
+    {
+      "id": "l_utm_core",
+      "from": "utm",
+      "to": "sw_core",
+      "speed": "gbe",
+      "fromPort": "P1",
+      "toPort": 1
+    },
+    {
+      "id": "l_core_fibra",
+      "from": "sw_core",
+      "to": "sw_fibra",
+      "speed": "fiber",
+      "fromPort": 25,
+      "toPort": 1
+    },
+    {
+      "id": "l_core_apti",
+      "from": "sw_core",
+      "to": "ap_ti",
+      "speed": "gbe",
+      "fromPort": 7,
+      "toPort": "LAN"
+    },
+    {
+      "id": "l_core_aprh",
+      "from": "sw_core",
+      "to": "ap_rh",
+      "speed": "gbe",
+      "fromPort": 14,
+      "toPort": "LAN"
+    },
+    {
+      "id": "l_core_apdir",
+      "from": "sw_core",
+      "to": "ap_dir",
+      "speed": "gbe",
+      "fromPort": 18,
+      "toPort": "LAN"
+    },
+    {
+      "id": "l_core_ref",
+      "from": "sw_core",
+      "to": "sw_ref",
+      "speed": "gbe",
+      "fromPort": 4,
+      "toPort": 1
+    },
+    {
+      "id": "l_core_pcm",
+      "from": "sw_core",
+      "to": "sw_pcm",
+      "speed": "gbe",
+      "fromPort": 8,
+      "toPort": 3
+    },
+    {
+      "id": "l_ref_ap",
+      "from": "sw_ref",
+      "to": "ap_ref",
+      "speed": "gbe",
+      "fromPort": 5,
+      "toPort": "LAN"
+    },
+    {
+      "id": "l_pcm_auto",
+      "from": "sw_pcm",
+      "to": "sw_auto",
+      "speed": "gbe",
+      "fromPort": 1,
+      "toPort": 1
+    },
+    {
+      "id": "l_pcm_sesmt",
+      "from": "sw_pcm",
+      "to": "sw_sesmt",
+      "speed": "fiber",
+      "fromPort": 7,
+      "toPort": 24
+    },
+    {
+      "id": "l_sesmt_ap",
+      "from": "sw_sesmt",
+      "to": "ap_sesmt",
+      "speed": "gbe",
+      "fromPort": 16,
+      "toPort": "LAN"
+    },
+    {
+      "id": "l_fib_banova_1",
+      "from": "sw_fibra",
+      "to": "sw_ba_nova",
+      "speed": "fiber",
+      "fromPort": 2,
+      "toPort": 25
+    },
+    {
+      "id": "l_fib_banova_stp",
+      "from": "sw_fibra",
+      "to": "sw_ba_nova",
+      "speed": "fiber",
+      "fromPort": 4,
+      "toPort": 26,
+      "stpBlocked": true,
+      "curve": 45
+    },
+    {
+      "id": "l_fib_baant",
+      "from": "sw_fibra",
+      "to": "sw_ba_ant",
+      "speed": "fiber",
+      "fromPort": 3,
+      "toPort": 25
+    },
+    {
+      "id": "l_baant_ap",
+      "from": "sw_ba_ant",
+      "to": "ap_ba_ant",
+      "speed": "gbe",
+      "fromPort": 6,
+      "toPort": "LAN"
+    },
+    {
+      "id": "l_baant_sup",
+      "from": "sw_ba_ant",
+      "to": "sw_sup",
+      "speed": "fiber",
+      "fromPort": 26,
+      "toPort": 25
+    },
+    {
+      "id": "l_sup_ap1",
+      "from": "sw_sup",
+      "to": "ap_pcm_agr",
+      "speed": "gbe",
+      "fromPort": 8,
+      "toPort": "LAN"
+    },
+    {
+      "id": "l_sup_ap2",
+      "from": "sw_sup",
+      "to": "ap_sup",
+      "speed": "gbe",
+      "fromPort": 19,
+      "toPort": "LAN"
+    },
+    {
+      "id": "l_sup_transp",
+      "from": "sw_sup",
+      "to": "sw_transp",
+      "speed": "fiber",
+      "fromPort": 26,
+      "toPort": 25
+    },
+    {
+      "id": "l_transp_ap",
+      "from": "sw_transp",
+      "to": "ap_coa",
+      "speed": "gbe",
+      "fromPort": 2,
+      "toPort": "LAN"
+    },
+    {
+      "id": "l_transp_port",
+      "from": "sw_transp",
+      "to": "sw_port",
+      "speed": "fiber",
+      "fromPort": 26,
+      "toPort": 25
+    },
+    {
+      "id": "l_port_ap",
+      "from": "sw_port",
+      "to": "ap_port",
+      "speed": "gbe",
+      "fromPort": 16,
+      "toPort": "LAN"
+    },
+    {
+      "id": "l_port_posto",
+      "from": "sw_port",
+      "to": "sw_posto",
+      "speed": "gbe",
+      "fromPort": 2,
+      "toPort": 7
+    },
+    {
+      "id": "l_fib_port_stp",
+      "from": "sw_fibra",
+      "to": "sw_port",
+      "speed": "fiber",
+      "fromPort": 5,
+      "toPort": 26,
+      "stpBlocked": true,
+      "curve": -185
+    },
+    {
+      "id": "l_1797380171231",
+      "from": "sw_ba_ant",
+      "to": "n_1797379992163",
+      "fromPort": 4,
+      "toPort": 1,
+      "speed": "fiber",
+      "stpBlocked": false
+    },
+    {
+      "id": "l_1797380436230",
+      "from": "ap_pcm_ind",
+      "to": "sw_pcm",
+      "fromPort": 1,
+      "toPort": 25,
+      "speed": "gbe",
+      "stpBlocked": false
+    },
+    {
+      "id": "l_1797381494953",
+      "from": "ap_posto",
+      "to": "sw_posto",
+      "fromPort": 1,
+      "toPort": 14,
+      "speed": "gbe",
+      "stpBlocked": false
+    },
+    {
+      "id": "l_1797381578005",
+      "from": "ap_calda",
+      "to": "n_1797379992163",
+      "fromPort": 1,
+      "toPort": 25,
+      "speed": "fiber",
+      "stpBlocked": false
+    },
+    {
+      "id": "l_1797382318141",
+      "from": "n_1797382255355",
+      "to": "sw_core",
+      "fromPort": 1,
+      "toPort": 9,
+      "speed": "gbe",
+      "stpBlocked": false
+    },
+    {
+      "id": "l_1797383230923",
+      "from": "n_1797383142034",
+      "to": "sw_auto",
+      "fromPort": 1,
+      "toPort": 6,
+      "speed": "gbe",
+      "stpBlocked": false
+    },
+    {
+      "id": "l_1797383308566",
+      "from": "ap_alm",
+      "to": "n_1797383142034",
+      "fromPort": 1,
+      "toPort": 25,
+      "speed": "fiber",
+      "stpBlocked": false
+    },
+    {
+      "id": "l_1797419592499",
+      "from": "n_1797419139984",
+      "to": "n_1797379992163",
+      "fromPort": 10,
+      "toPort": 10,
+      "speed": "gbe",
+      "stpBlocked": false
+    },
+    {
+      "id": "l_1797422252258",
+      "from": "n_1797422118746",
+      "to": "sw_core",
+      "fromPort": 1,
+      "toPort": 13,
+      "speed": "gbe",
+      "stpBlocked": false
+    },
+    {
+      "id": "l_1797422650702",
+      "from": "n_1797422613614",
+      "to": "n_1797383142034",
+      "fromPort": 1,
+      "toPort": 20,
+      "speed": "gbe",
+      "stpBlocked": false
+    },
+    {
+      "id": "l_1797422816173",
+      "from": "n_1797422740150",
+      "to": "n_1797383142034",
+      "fromPort": 1,
+      "toPort": 14,
+      "speed": "gbe",
+      "stpBlocked": false
+    }
+  ]
+}
