@@ -342,6 +342,17 @@
   }
   .editor-row { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
   .editor-row-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; }
+  .ip-edit-card {
+    background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px;
+    display: flex; flex-direction: column; gap: 6px;
+  }
+  .ip-edit-card label { font-size: 9.5px; color: var(--muted); text-transform: uppercase; display: block; }
+  .ip-edit-row { display: flex; gap: 6px; align-items: center; }
+  .ip-edit-row input {
+    flex: 1; padding: 6px 8px; border-radius: 6px; border: 1px solid var(--border);
+    background: #090e1a; color: var(--text); font-size: 11.5px;
+  }
+  .ip-edit-note { font-size: 10px; color: var(--muted); line-height: 1.35; }
 </style>
 </head>
 <body>
@@ -1100,6 +1111,14 @@ function renderInspector(offlineSet, activeStpLinks) {
         <div class="meta-box"><label>Uptime</label><span>${n.uptime}</span></div>
         <div class="meta-box"><label>Classe</label><span>${n.type.toUpperCase()}</span></div>
       </div>
+      <div class="ip-edit-card">
+        <label for="ins-ip-input">Alterar IP do Equipamento</label>
+        <div class="ip-edit-row">
+          <input id="ins-ip-input" type="text" value="${String(n.ip || '').replace(/"/g, '&quot;')}" placeholder="Ex: 192.168.2.150" />
+          <button onclick="updateNodeIp('${n.id}')">Salvar IP</button>
+        </div>
+        <div class="ip-edit-note">Salva no painel e no <code>localStorage</code>. Para o <code>coletor.js</code> pingar o IP novo, clique em <strong>⬇ Exportar JSON</strong> e substitua o <code>topologia-alcoolvale.json</code>.</div>
+      </div>
     `;
 
     if (!isOff && (typeof n.cpu === 'number' || typeof n.mem === 'number' || typeof n.temp === 'number' || typeof n.latency === 'number')) {
@@ -1346,6 +1365,26 @@ window.simScenario = (mode) => {
 window.setPortTip = (html) => { const el = document.getElementById('port-tip'); if (el) el.innerHTML = html; };
 window.selectNode = (id) => { selectedLinkId = null; selectedNodeId = id; render(); };
 window.selectLink = (id) => { selectedNodeId = null; selectedLinkId = id; render(); };
+const IPV4_RE = /^(25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)(\.(25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)){3}$/;
+
+window.updateNodeIp = (id) => {
+  const n = nodes.find(x => x.id === id);
+  const inp = document.getElementById('ins-ip-input');
+  if (!n || !inp) return;
+  const nextIp = inp.value.trim();
+  if (!IPV4_RE.test(nextIp)) {
+    alert('Informe um IPv4 válido (ex: 192.168.2.150).');
+    inp.focus();
+    return;
+  }
+  const prevIp = n.ip;
+  if (prevIp === nextIp) return;
+  n.ip = nextIp;
+  saveData();
+  pushLog('warn', `IP de ${n.name} alterado de ${prevIp} para ${nextIp}. Exporte o JSON para atualizar o coletor.`);
+  render();
+};
+
 window.togglePower = (id) => {
   if (manualOff.has(id)) {
     manualOff.delete(id);
