@@ -353,9 +353,50 @@
     background: #090e1a; color: var(--text); font-size: 11.5px;
   }
   .ip-edit-note { font-size: 10px; color: var(--muted); line-height: 1.35; }
+  .auth-overlay {
+    position: fixed; inset: 0; background: rgba(6, 10, 18, 0.92); backdrop-filter: blur(8px);
+    display: flex; align-items: center; justify-content: center; z-index: 100; padding: 16px;
+  }
+  .auth-overlay.hidden { display: none; }
+  .auth-card {
+    width: 100%; max-width: 390px; background: var(--bg-panel); border: 1px solid var(--border);
+    border-radius: 12px; padding: 22px; display: flex; flex-direction: column; gap: 12px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.6);
+  }
+  .auth-card h2 { font-size: 17px; display: flex; align-items: center; gap: 9px; }
+  .auth-card p { font-size: 11.5px; color: var(--muted); line-height: 1.45; }
+  .auth-card label { font-size: 10.5px; color: var(--muted); display: block; margin-bottom: 4px; text-transform: uppercase; }
+  .auth-card input {
+    width: 100%; padding: 9px 10px; border-radius: 7px; border: 1px solid var(--border);
+    background: #090e1a; color: var(--text); font-size: 12.5px;
+  }
+  .auth-err { font-size: 11px; color: #fca5a5; background: rgba(239,68,68,0.12); border: 1px solid rgba(239,68,68,0.4); border-radius: 6px; padding: 7px 9px; display: none; }
+  .auth-err.show { display: block; }
+  .role-badge { font-size: 10.5px; padding: 3px 8px; border-radius: 99px; background: var(--bg-card); border: 1px solid var(--border); color: var(--fiber); }
 </style>
 </head>
 <body>
+<div class="auth-overlay" id="auth-overlay">
+  <form class="auth-card" onsubmit="handleLogin(event)">
+    <h2><span class="brand-dot"></span> NOC Alcoolvale — Acesso</h2>
+    <p>Entre com seu usuário e senha validados pelo <code>coletor-v2.js</code>. Somente <strong>admin</strong> pode editar; <strong>viewer</strong> apenas visualiza.</p>
+    <div>
+      <label for="login-api">URL do Coletor / Túnel HTTPS</label>
+      <input id="login-api" type="url" placeholder="Ex: https://noc.alcoolvale.com.br" required />
+    </div>
+    <div>
+      <label for="login-user">Usuário</label>
+      <input id="login-user" type="text" placeholder="admin ou viewer" required autocomplete="username" />
+    </div>
+    <div>
+      <label for="login-pass">Senha</label>
+      <input id="login-pass" type="password" placeholder="••••••••" required autocomplete="current-password" />
+    </div>
+    <div class="auth-err" id="login-err"></div>
+    <button type="submit" style="padding:10px; font-size:12.5px; font-weight:600; background:rgba(0,212,255,0.16); border-color:var(--fiber); color:#fff;">Entrar no Painel</button>
+    <button type="button" onclick="enterOfflineDemo()" style="padding:8px; font-size:11px; color:var(--muted);">Abrir sem login (modo local / simulação)</button>
+  </form>
+</div>
 
 <header>
   <div class="brand">
@@ -389,6 +430,8 @@
     <button id="btn-edit" class="edit-btn" onclick="toggleEditMode()">✎ Editar Rede</button>
     <button onclick="resetSim()">Resetar</button>
     <button onclick="fitView()">Centralizar</button>
+    <span class="role-badge" id="user-badge">LOCAL</span>
+    <button id="btn-logout" onclick="handleLogout()" style="display:none;">Sair</button>
   </div>
 </header>
 
@@ -431,6 +474,142 @@
 <script>
 const STORAGE_KEY = 'alcoolvale_noc_original_v4';
 const TELEMETRY_CFG_KEY = 'alcoolvale_noc_telemetry_cfg_v1';
+const AUTH_SESSION_KEY = 'alcoolvale_noc_auth_v1';
+let authState = { apiBase: '', token: '', username: '', role: 'local' };
+
+function loadAuthState() {
+  try {
+    const raw = sessionStorage.getItem(AUTH_SESSION_KEY);
+    if (raw) authState = Object.assign(authState, JSON.parse(raw));
+  } catch {}
+}
+
+function saveAuthState() {
+  try { sessionStorage.setItem(AUTH_SESSION_KEY, JSON.stringify(authState)); } catch {}
+}
+
+function canEdit() {
+  return authState.role === 'admin' || authState.role === 'local';
+}
+
+function applyRoleUi() {
+  const isAdmin = canEdit();
+  const editBtn = document.getElementById('btn-edit');
+  if (editBtn) editBtn.style.display = isAdmin ? '' : 'none';
+  if (!isAdmin && editMode) {
+    editMode = false;
+    document.getElementById('edit-banner')?.classList.remove('show');
+  }
+  const badge = document.getElementById('user-badge');
+  const logoutBtn = document.getElementById('btn-logout');
+  if (badge) {
+    badge.textContent = authState.role === 'local'
+      ? 'LOCAL'
+      : `${authState.username} (${authState.role.toUpperCase()})`;
+  }
+  if (logoutBtn) logoutBtn.style.display = authState.role === 'local' ? 'none' : '';
+}
+
+async function handleLogin(ev) {
+  ev.preventDefault();
+  const apiBase = document.getElementById('login-api').value.trim().replace(/\/+$/, '');
+  const username = document.getElementById('login-user').value.trim();
+  const password = document.getElementById('login-pass').value;
+  const errEl = document.getElementById('login-err');
+  errEl.classList.remove('show');
+
+  try {
+    const res = await fetch(`${apiBase}/api/login`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ username, password })
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
+
+    authState = { apiBase, token: data.token, username: data.username, role: data.role };
+    saveAuthState();
+
+    // Configura polling automático no mesmo servidor
+    telemetryCfg.mode = 'poll';
+    telemetryCfg.url = `${apiBase}/status.json`;
+    telemetryCfg.token = data.token;
+    telemetryCfg.intervalSec = telemetryCfg.intervalSec || 15;
+    saveTelemetryCfg();
+
+    document.getElementById('auth-overlay').classList.add('hidden');
+    applyRoleUi();
+
+    // Carrega topologia central do servidor se existir
+    try {
+      const tRes = await fetch(`${apiBase}/api/topology`, {
+        headers: { 'Authorization': `Bearer ${data.token}` },
+        cache: 'no-store'
+      });
+      if (tRes.ok) {
+        const tData = await tRes.json();
+        if (Array.isArray(tData.nodes) && Array.isArray(tData.links)) {
+          nodes = tData.nodes;
+          links = tData.links;
+          saveData();
+          pushLog('info', `Topologia sincronizada do servidor (${nodes.length} nós).`);
+        }
+      }
+    } catch {}
+
+    pushLog('info', `Login realizado: ${data.username} (${data.role.toUpperCase()}).`);
+    applyTelemetrySettings();
+  } catch (err) {
+    errEl.textContent = `Falha no login: ${err.message}`;
+    errEl.classList.add('show');
+  }
+}
+
+function enterOfflineDemo() {
+  authState = { apiBase: '', token: '', username: 'local', role: 'local' };
+  document.getElementById('auth-overlay').classList.add('hidden');
+  applyRoleUi();
+  render();
+}
+
+async function handleLogout() {
+  if (authState.apiBase && authState.token) {
+    try {
+      await fetch(`${authState.apiBase}/api/logout`, {
+        method: 'POST',
+        headers: { 'Authorization': `Bearer ${authState.token}` }
+      });
+    } catch {}
+  }
+  if (telemetryTimer) { clearInterval(telemetryTimer); telemetryTimer = null; }
+  sessionStorage.removeItem(AUTH_SESSION_KEY);
+  authState = { apiBase: '', token: '', username: '', role: 'local' };
+  document.getElementById('auth-overlay').classList.remove('hidden');
+  applyRoleUi();
+}
+
+async function saveTopologyToServer() {
+  if (authState.role !== 'admin' || !authState.apiBase || !authState.token) return false;
+  try {
+    const res = await fetch(`${authState.apiBase}/api/topology`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': `Bearer ${authState.token}`
+      },
+      body: JSON.stringify({ nodes, links })
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
+    pushLog('info', `Topologia salva no servidor (${data.targets} alvos monitorados).`);
+    render();
+    return true;
+  } catch (err) {
+    pushLog('warn', `Erro ao salvar no servidor: ${err.message}`);
+    render();
+    return false;
+  }
+}
 
 const DEFAULT_DATA = {
   "nodes": [
@@ -1111,14 +1290,15 @@ function renderInspector(offlineSet, activeStpLinks) {
         <div class="meta-box"><label>Uptime</label><span>${n.uptime}</span></div>
         <div class="meta-box"><label>Classe</label><span>${n.type.toUpperCase()}</span></div>
       </div>
+      ${canEdit() ? `
       <div class="ip-edit-card">
         <label for="ins-ip-input">Alterar IP do Equipamento</label>
         <div class="ip-edit-row">
           <input id="ins-ip-input" type="text" value="${String(n.ip || '').replace(/"/g, '&quot;')}" placeholder="Ex: 192.168.2.150" />
           <button onclick="updateNodeIp('${n.id}')">Salvar IP</button>
         </div>
-        <div class="ip-edit-note">Salva no painel e no <code>localStorage</code>. Para o <code>coletor.js</code> pingar o IP novo, clique em <strong>⬇ Exportar JSON</strong> e substitua o <code>topologia-alcoolvale.json</code>.</div>
-      </div>
+        <div class="ip-edit-note">${authState.role === 'admin' ? 'Salva no painel e sincroniza direto no <code>coletor-v2.js</code>.' : 'Salva no painel e no <code>localStorage</code>.'}</div>
+      </div>` : ''}
     `;
 
     if (!isOff && (typeof n.cpu === 'number' || typeof n.mem === 'number' || typeof n.temp === 'number' || typeof n.latency === 'number')) {
@@ -1299,7 +1479,8 @@ function renderInspector(offlineSet, activeStpLinks) {
       </div>
 
       <div class="editor-card">
-        <h3>JSON / Backup</h3>
+        <h3>JSON / Servidor</h3>
+        ${authState.role === 'admin' ? `<button onclick="saveTopologyToServer()" style="background:rgba(16,185,129,0.16); border-color:var(--gbe); color:#6ee7b7; font-weight:600;">☁ Salvar no Servidor (coletor-v2.js)</button>` : ''}
         <div class="editor-row">
           <button onclick="exportJSON()">⬇ Exportar JSON</button>
           <button onclick="restoreDefaults()">↺ Restaurar Padrão</button>
@@ -1625,12 +1806,24 @@ wrap.addEventListener('click', (e) => {
 
 function fitView() { panX = 0; panY = 0; scale = 1; applyTransform(); }
 
-render();
-if (telemetryCfg.mode === 'poll' && telemetryCfg.url) {
+loadAuthState();
+if (authState.apiBase) {
+  const inp = document.getElementById('login-api');
+  if (inp) inp.value = authState.apiBase;
+}
+if (authState.token && authState.apiBase && (authState.role === 'admin' || authState.role === 'viewer')) {
+  document.getElementById('auth-overlay').classList.add('hidden');
+  applyRoleUi();
+  telemetryCfg.mode = 'poll';
+  telemetryCfg.url = `${authState.apiBase}/status.json`;
+  telemetryCfg.token = authState.token;
   setLiveBadge('CONECTANDO', true);
   pollTelemetryOnce();
-  telemetryTimer = setInterval(pollTelemetryOnce, telemetryCfg.intervalSec * 1000);
+  telemetryTimer = setInterval(pollTelemetryOnce, (telemetryCfg.intervalSec || 15) * 1000);
+} else {
+  applyRoleUi();
 }
+render();
 </script>
 </body>
 </html>
