@@ -1,3 +1,1762 @@
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  header {
+    min-height: 62px;
+    background: rgba(12, 19, 34, 0.97);
+    border-bottom: 1px solid var(--border);
+    padding: 8px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    z-index: 25;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; }
+  .brand-dot {
+    width: 11px; height: 11px; border-radius: 50%;
+    background: var(--fiber); box-shadow: 0 0 14px var(--fiber);
+    animation: pulseDot 2.2s infinite ease-in-out;
+  }
+  @keyframes pulseDot {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.22); opacity: 0.72; }
+  }
+  .brand h1 { font-size: 14.5px; font-weight: 700; letter-spacing: 0.2px; }
+  .brand span { font-size: 11px; color: var(--muted); display: block; }
+
+  .kpis { display: flex; gap: 7px; align-items: center; flex-wrap: wrap; }
+  .kpi {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 4px 9px;
+    font-size: 11px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .kpi strong { font-size: 12.5px; color: #fff; }
+  .kpi.alert { border-color: rgba(239, 68, 68, 0.6); background: rgba(239, 68, 68, 0.12); }
+  .kpi.alert strong { color: #fca5a5; }
+  .kpi.stp-up { border-color: rgba(251, 146, 60, 0.65); background: rgba(251, 146, 60, 0.14); }
+  .kpi.stp-up strong { color: #fdba74; }
+  .kpi.noc-ok { border-color: rgba(16, 185, 129, 0.45); background: rgba(16, 185, 129, 0.08); }
+  .kpi.noc-ok strong { color: #6ee7b7; }
+  .kpi.noc-warn { border-color: rgba(245, 158, 11, 0.55); background: rgba(245, 158, 11, 0.1); }
+  .kpi.noc-warn strong { color: #fcd34d; }
+
+  .controls { display: flex; gap: 5px; align-items: center; flex-wrap: wrap; }
+  button {
+    background: var(--bg-card);
+    color: var(--text);
+    border: 1px solid var(--border);
+    padding: 5px 9px;
+    border-radius: 7px;
+    font-size: 11px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  button:hover { border-color: var(--fiber); background: #182746; }
+  button.active { background: rgba(0, 212, 255, 0.16); border-color: var(--fiber); color: var(--fiber); }
+  button.diag.active { background: rgba(245, 158, 11, 0.16); border-color: var(--fe); color: #fcd34d; }
+  button.edit-btn.active { background: rgba(168, 85, 247, 0.22); border-color: var(--ap); color: #f3e8ff; }
+  button.noc-btn.active { background: rgba(16, 185, 129, 0.18); border-color: var(--gbe); color: #6ee7b7; }
+
+  .workspace { flex: 1; display: flex; position: relative; overflow: hidden; }
+  .canvas-wrap {
+    flex: 1;
+    position: relative;
+    overflow: hidden;
+    background:
+      radial-gradient(circle at 50% 18%, rgba(0, 212, 255, 0.065), transparent 60%),
+      linear-gradient(rgba(30, 45, 77, 0.2) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(30, 45, 77, 0.2) 1px, transparent 1px);
+    background-size: 100% 100%, 40px 40px, 40px 40px;
+    cursor: grab;
+  }
+  .canvas-wrap:active { cursor: grabbing; }
+  svg#topo { width: 100%; height: 100%; display: block; }
+
+  .link-hit { fill: none; stroke: transparent; stroke-width: 16; cursor: pointer; }
+  .link-base { fill: none; stroke-linecap: round; transition: opacity 0.2s, stroke 0.2s; pointer-events: none; }
+  .link-fiber { stroke: rgba(0, 212, 255, 0.42); stroke-width: 4; }
+  .link-gbe { stroke: rgba(16, 185, 129, 0.38); stroke-width: 2.5; }
+  .link-fe { stroke: rgba(245, 158, 11, 0.5); stroke-width: 2.5; stroke-dasharray: 6 4; }
+  .link-radio { stroke: rgba(56, 189, 248, 0.65); stroke-width: 2.6; stroke-dasharray: 8 5; }
+  .link-media { stroke: rgba(45, 212, 191, 0.55); stroke-width: 3; }
+  .link-stp-blocked { stroke: rgba(251, 146, 60, 0.58); stroke-width: 2.5; stroke-dasharray: 7 6; }
+  .link-stp-active { stroke: rgba(251, 146, 60, 0.95); stroke-width: 4.2; filter: drop-shadow(0 0 7px rgba(251,146,60,0.65)); }
+  .link-offline { stroke: rgba(71, 85, 105, 0.35) !important; stroke-dasharray: 4 5 !important; }
+
+  .link-flow { fill: none; stroke-linecap: round; pointer-events: none; }
+  .flow-fiber { stroke: var(--fiber); stroke-width: 2.5; stroke-dasharray: 8 14; animation: flowAnim 1.1s linear infinite; }
+  .flow-gbe { stroke: var(--gbe); stroke-width: 2; stroke-dasharray: 6 14; animation: flowAnim 1.5s linear infinite; }
+  .flow-fe { stroke: var(--fe); stroke-width: 2; stroke-dasharray: 4 16; animation: flowAnim 2.8s linear infinite; }
+  .flow-radio { stroke: #7dd3fc; stroke-width: 2.4; stroke-dasharray: 6 14; animation: flowAnim 1.35s linear infinite; }
+  .flow-media { stroke: #99f6e4; stroke-width: 2.4; stroke-dasharray: 7 13; animation: flowAnim 1.2s linear infinite; }
+  .flow-stp { stroke: #fdba74; stroke-width: 2.8; stroke-dasharray: 8 12; animation: flowAnim 0.95s linear infinite; }
+  .flow-paused { display: none; }
+
+  @keyframes flowAnim { from { stroke-dashoffset: 44; } to { stroke-dashoffset: 0; } }
+
+  .node { cursor: pointer; transition: opacity 0.2s; }
+  .node-shape { fill: var(--bg-panel); stroke: var(--border); stroke-width: 1.6; transition: all 0.2s; }
+  .node:hover .node-shape { stroke: var(--fiber); filter: drop-shadow(0 0 10px rgba(0,212,255,0.28)); }
+  .node.selected .node-shape { stroke: #fff; stroke-width: 2.4; filter: drop-shadow(0 0 14px rgba(0,212,255,0.5)); }
+  .node.is-offline .node-shape { fill: #0b101b; stroke: var(--danger); stroke-dasharray: 4 3; opacity: 0.72; }
+  .node.is-warning .node-shape { stroke: var(--fe); stroke-width: 2.2; }
+
+  .node-title { font-size: 10.8px; font-weight: 600; fill: #f1f5f9; pointer-events: none; }
+  .node-sub { font-size: 8.8px; fill: var(--muted); pointer-events: none; }
+  .node.is-offline .node-title { fill: #94a3b8; }
+
+  .link-tag { font-size: 9px; font-weight: 700; fill: #fdba74; pointer-events: none; }
+  .link-rf-tag { font-size: 8.5px; font-weight: 700; fill: #7dd3fc; pointer-events: none; }
+  .link-mc-badge rect { fill: #072227; stroke: var(--media); stroke-width: 1.5; }
+  .link-mc-badge text { font-size: 7.8px; font-weight: 700; fill: #99f6e4; pointer-events: none; }
+  .check-row { display: flex; align-items: center; gap: 7px; font-size: 11px; color: var(--text); cursor: pointer; padding: 3px 0; }
+  .check-row input { width: auto; accent-color: var(--media); cursor: pointer; }
+
+  .legend {
+    position: absolute;
+    left: 12px;
+    bottom: 12px;
+    background: rgba(12, 19, 34, 0.94);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 8px 12px;
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    font-size: 10.5px;
+    color: var(--muted);
+    pointer-events: none;
+    max-width: calc(100% - 24px);
+  }
+  .legend-item { display: flex; align-items: center; gap: 5px; }
+  .line-sample { width: 18px; height: 3px; border-radius: 2px; }
+
+  .edit-banner {
+    position: absolute;
+    top: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(168, 85, 247, 0.22);
+    border: 1px solid var(--ap);
+    color: #f3e8ff;
+    padding: 6px 14px;
+    border-radius: 99px;
+    font-size: 11.5px;
+    display: none;
+    gap: 10px;
+    align-items: center;
+    backdrop-filter: blur(6px);
+    z-index: 12;
+  }
+  .edit-banner.show { display: flex; }
+
+  aside#inspector {
+    width: 455px;
+    background: var(--bg-panel);
+    border-left: 1px solid var(--border);
+    padding: 16px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    z-index: 15;
+  }
+
+  .panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 11px;
+  }
+  .panel-header h2 { font-size: 15px; font-weight: 600; word-break: break-word; }
+  .model-tag {
+    display: inline-block;
+    margin-top: 4px;
+    font-size: 10.5px;
+    padding: 2px 8px;
+    border-radius: 99px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    color: var(--fiber);
+  }
+  .status-pill {
+    font-size: 10.5px; font-weight: 600; padding: 4px 10px; border-radius: 99px; white-space: nowrap;
+  }
+  .status-online { background: rgba(16, 185, 129, 0.15); color: var(--gbe); border: 1px solid rgba(16,185,129,0.4); }
+  .status-offline { background: rgba(239, 68, 68, 0.15); color: var(--danger); border: 1px solid rgba(239,68,68,0.4); }
+  .status-stp { background: rgba(251, 146, 60, 0.18); color: #fdba74; border: 1px solid rgba(251,146,60,0.5); }
+
+  .power-btn {
+    width: 100%; padding: 9px; font-size: 12px; font-weight: 600; border-radius: 8px;
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+  }
+  .power-btn.turn-off { background: rgba(239, 68, 68, 0.14); border-color: var(--danger); color: #fca5a5; }
+  .power-btn.turn-on { background: rgba(16, 185, 129, 0.16); border-color: var(--gbe); color: #6ee7b7; }
+
+  .meta-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+  .meta-box { background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; padding: 7px 9px; }
+  .meta-box label { font-size: 9.5px; color: var(--muted); text-transform: uppercase; display: block; }
+  .meta-box span { font-size: 11.5px; font-weight: 500; margin-top: 2px; display: block; }
+
+  .telemetry-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; }
+  .tel-box { background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; padding: 7px 8px; }
+  .tel-box label { font-size: 9px; color: var(--muted); text-transform: uppercase; display: block; }
+  .tel-box strong { font-size: 12px; color: #f8fafc; margin-top: 2px; display: block; }
+  .bar-wrap { height: 4px; background: #090e1a; border-radius: 3px; overflow: hidden; margin-top: 5px; }
+  .bar-fill { height: 100%; background: var(--fiber); transition: width 0.25s ease; }
+
+  .chassis-card { background: #090e1a; border: 1px solid var(--border); border-radius: 10px; padding: 11px; }
+  .chassis-title { font-size: 11px; font-weight: 600; margin-bottom: 8px; display: flex; justify-content: space-between; }
+  .chassis-title small { color: var(--muted); font-weight: 400; font-size: 9.5px; }
+  .switch-bezel {
+    background: linear-gradient(180deg, #1b2436 0%, #121826 100%);
+    border: 1.5px solid #2c3a57;
+    border-radius: 6px;
+    padding: 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .rj45-grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 4px; flex: 1; }
+  .sfp-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 4px; padding-left: 8px; border-left: 1px solid #2c3a57; }
+  .port {
+    height: 20px; border-radius: 3px; background: #0d121d; border: 1px solid #263147;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 8.5px; font-weight: 600; color: #4b5c7a; cursor: default;
+  }
+  .port.active-port { cursor: pointer; color: #fff; }
+  .port.p-uplink { background: rgba(0, 212, 255, 0.25); border-color: var(--fiber); }
+  .port.p-switch { background: rgba(16, 185, 129, 0.25); border-color: var(--gbe); }
+  .port.p-ap { background: rgba(168, 85, 247, 0.28); border-color: var(--ap); }
+  .port.p-utm { background: rgba(245, 158, 11, 0.28); border-color: var(--fe); }
+  .port.p-radio { background: rgba(56, 189, 248, 0.28); border-color: var(--radio); }
+  .port.p-media { background: rgba(45, 212, 191, 0.28); border-color: var(--media); }
+  .port.p-stp-blk { background: rgba(251, 146, 60, 0.22); border-color: var(--stp); border-style: dashed; color: #fdba74; }
+  .port.p-stp-up { background: rgba(251, 146, 60, 0.45); border-color: #fb923c; box-shadow: 0 0 8px rgba(251,146,60,0.8); }
+  .port.p-warn { border-color: var(--danger); box-shadow: 0 0 7px rgba(239,68,68,0.6); }
+
+  .port-tooltip {
+    margin-top: 7px; padding: 7px 9px; background: var(--bg-card); border: 1px solid var(--border);
+    border-radius: 6px; font-size: 10.5px; color: var(--muted); min-height: 32px;
+  }
+
+  .conn-list { display: flex; flex-direction: column; gap: 6px; }
+  .conn-item {
+    background: var(--bg-card); border: 1px solid var(--border); border-radius: 7px;
+    padding: 7px 10px; font-size: 11px; display: flex; justify-content: space-between; align-items: center; cursor: pointer;
+  }
+  .conn-item:hover { border-color: var(--fiber); }
+  .conn-item small { color: var(--muted); font-size: 9.8px; display: block; }
+
+  .box-info { border-radius: 8px; padding: 8px 10px; font-size: 11px; line-height: 1.42; }
+  .box-stp { background: rgba(251, 146, 60, 0.12); border: 1px solid rgba(251, 146, 60, 0.45); color: #fed7aa; }
+  .box-rf { background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.42); color: #bae6fd; }
+  .box-media { background: rgba(45, 212, 191, 0.12); border: 1px solid rgba(45, 212, 191, 0.42); color: #ccfbf1; }
+  .box-warn { background: rgba(245, 158, 11, 0.1); border: 1px solid rgba(245, 158, 11, 0.35); color: #fde68a; }
+
+  .noc-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .noc-card h3 { font-size: 11.5px; color: #e2e8f0; display: flex; justify-content: space-between; align-items: center; }
+  .noc-card input, .noc-card select {
+    width: 100%; padding: 6px 8px; border-radius: 6px; border: 1px solid var(--border);
+    background: #090e1a; color: var(--text); font-size: 11.2px;
+  }
+  .log-feed {
+    max-height: 150px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    font-family: 'Consolas', 'Courier New', monospace;
+    font-size: 10px;
+  }
+  .log-row {
+    background: #080d18;
+    border-left: 2.5px solid var(--gbe);
+    padding: 5px 7px;
+    border-radius: 4px;
+    color: #cbd5e1;
+  }
+  .log-row.warn { border-left-color: var(--fe); color: #fde68a; }
+  .log-row.crit { border-left-color: var(--danger); color: #fecaca; }
+  .log-row.stp { border-left-color: var(--stp); color: #fed7aa; }
+
+  .editor-card {
+    background: var(--bg-card); border: 1px solid var(--border); border-radius: 9px; padding: 11px;
+    display: flex; flex-direction: column; gap: 7px;
+  }
+  .editor-card h3 { font-size: 12px; color: #e9d5ff; margin-bottom: 2px; }
+  .editor-card input, .editor-card select {
+    width: 100%; padding: 6px 8px; border-radius: 6px; border: 1px solid var(--border);
+    background: #090e1a; color: var(--text); font-size: 11.5px;
+  }
+  .editor-row { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  .editor-row-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; }
+  .ip-edit-card {
+    background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px;
+    display: flex; flex-direction: column; gap: 6px;
+  }
+  .ip-edit-card label { font-size: 9.5px; color: var(--muted); text-transform: uppercase; display: block; }
+  .ip-edit-row { display: flex; gap: 6px; align-items: center; }
+  .ip-edit-row input {
+    flex: 1; padding: 6px 8px; border-radius: 6px; border: 1px solid var(--border);
+    background: #090e1a; color: var(--text); font-size: 11.5px;
+  }
+  .ip-edit-note { font-size: 10px; color: var(--muted); line-height: 1.35; }
+  .auth-overlay {
+    position: fixed; inset: 0; background: rgba(6, 10, 18, 0.92); backdrop-filter: blur(8px);
+    display: flex; align-items: center; justify-content: center; z-index: 100; padding: 16px;
+  }
+  .auth-overlay.hidden { display: none; }
+  .auth-card {
+    width: 100%; max-width: 390px; background: var(--bg-panel); border: 1px solid var(--border);
+    border-radius: 12px; padding: 22px; display: flex; flex-direction: column; gap: 12px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.6);
+  }
+  .auth-card h2 { font-size: 17px; display: flex; align-items: center; gap: 9px; }
+  .auth-card p { font-size: 11.5px; color: var(--muted); line-height: 1.45; }
+  .auth-card label { font-size: 10.5px; color: var(--muted); display: block; margin-bottom: 4px; text-transform: uppercase; }
+  .auth-card input {
+    width: 100%; padding: 9px 10px; border-radius: 7px; border: 1px solid var(--border);
+    background: #090e1a; color: var(--text); font-size: 12.5px;
+  }
+  .auth-err { font-size: 11px; color: #fca5a5; background: rgba(239,68,68,0.12); border: 1px solid rgba(239,68,68,0.4); border-radius: 6px; padding: 7px 9px; display: none; }
+  .auth-err.show { display: block; }
+  .role-badge { font-size: 10.5px; padding: 3px 8px; border-radius: 99px; background: var(--bg-card); border: 1px solid var(--border); color: var(--fiber); }
+  .api-toggle { background: none; border: none; color: var(--muted); font-size: 11px; padding: 0; text-decoration: underline; cursor: pointer; align-self: flex-start; }
+  .api-toggle:hover { color: var(--fiber); background: none; border: none; }
+  .api-box { display: none; }
+  .api-box.open { display: block; }
+</style>
+</head>
+<body>
+<div class="auth-overlay" id="auth-overlay">
+  <form class="auth-card" onsubmit="handleLogin(event)">
+    <h2><span class="brand-dot"></span> NOC Alcoolvale — Acesso</h2>
+    <p>Entre com seu usuário e senha validados pelo <code>coletor-v2.js</code>. Somente <strong>admin</strong> pode editar; <strong>viewer</strong> apenas visualiza.</p>
+    <button type="button" class="api-toggle" onclick="toggleApiConfig()">⚙ Configurar servidor (avançado)</button>
+    <div class="api-box" id="api-config-box">
+      <label for="login-api">URL do Coletor / Túnel HTTPS</label>
+      <input id="login-api" type="url" placeholder="Ex: https://noc.alcoolvale.com.br" required />
+    </div>
+    <div>
+      <label for="login-user">Usuário</label>
+      <input id="login-user" type="text" placeholder="admin ou viewer" required autocomplete="username" />
+    </div>
+    <div>
+      <label for="login-pass">Senha</label>
+      <input id="login-pass" type="password" placeholder="••••••••" required autocomplete="current-password" />
+    </div>
+    <div class="auth-err" id="login-err"></div>
+    <button type="submit" style="padding:10px; font-size:12.5px; font-weight:600; background:rgba(0,212,255,0.16); border-color:var(--fiber); color:#fff;">Entrar no Painel</button>
+  </form>
+</div>
+
+<header>
+  <div class="brand">
+    <div class="brand-dot"></div>
+    <div>
+      <h1>NOC &amp; Topologia — Alcoolvale</h1>
+      <span>Topologia Original Preservada + RSTP + Conversores de Fibra + Rádio PtP/PtMP Prontos</span>
+    </div>
+  </div>
+
+  <div class="kpis">
+    <div class="kpi">Switches: <strong id="kpi-sw">0/0</strong></div>
+    <div class="kpi">APs: <strong id="kpi-ap">0/0</strong></div>
+    <div class="kpi">Rádio/Conv.: <strong id="kpi-rf">0/0</strong></div>
+    <div class="kpi stp-up" id="kpi-stp-wrap" style="display:none;">
+      STP Failover: <strong id="kpi-stp">0</strong>
+    </div>
+    <div class="kpi alert" id="kpi-impact-wrap" style="display:none;">
+      Offline Impactados: <strong id="kpi-impact">0</strong>
+    </div>
+    <div class="kpi noc-ok" id="kpi-live-badge">
+      Telemetria: <strong id="kpi-live-state">SIMULADA</strong>
+    </div>
+  </div>
+
+  <div class="controls">
+    <button id="btn-all" class="active" onclick="setFilter('all')">Tudo</button>
+    <button id="btn-sw" onclick="setFilter('switches')">Backbone &amp; RF</button>
+    <button id="btn-noc" class="noc-btn active" onclick="toggleNocStream()">NOC Live</button>
+    <button id="btn-diag" class="diag" onclick="toggleDiag()">Diagnóstico</button>
+    <button id="btn-edit" class="edit-btn" onclick="toggleEditMode()">✎ Editar Rede</button>
+    <button onclick="resetSim()">Resetar</button>
+    <button onclick="fitView()">Centralizar</button>
+    <span class="role-badge" id="user-badge">LOCAL</span>
+    <button id="btn-logout" onclick="handleLogout()" style="display:none;">Sair</button>
+  </div>
+</header>
+
+<div class="workspace">
+  <div class="canvas-wrap" id="canvas-wrap">
+    <div class="edit-banner" id="edit-banner">
+      <span><strong>Modo Edição NOC:</strong> Arraste qualquer nó • Adicione Switches, APs, Conversores de Fibra ou Rádios PtP/PtMP</span>
+    </div>
+
+    <svg id="topo" viewBox="-260 -140 2720 1720">
+      <g id="viewport">
+        <g id="links-layer"></g>
+        <g id="nodes-layer"></g>
+      </g>
+    </svg>
+
+    <div class="legend">
+      <div class="legend-item"><div class="line-sample" style="background:var(--fiber)"></div> Fibra SFP (1G/10G)</div>
+      <div class="legend-item"><div class="line-sample" style="background:var(--media)"></div> Conversor Fibra↔RJ45</div>
+      <div class="legend-item"><div class="line-sample" style="background:var(--radio); border-top:2px dashed var(--radio)"></div> Enlace Rádio (PtP/PtMP)</div>
+      <div class="legend-item"><div class="line-sample" style="background:var(--gbe)"></div> Cobre GbE (1G)</div>
+      <div class="legend-item"><div class="line-sample" style="background:var(--fe); border-top:2px dashed var(--fe)"></div> Cobre FE (100M)</div>
+      <div class="legend-item"><div class="line-sample" style="background:var(--stp); border-top:2px dashed var(--stp)"></div> STP Standby / Failover</div>
+      <div class="legend-item"><div class="line-sample" style="background:var(--danger)"></div> Cortada / Offline</div>
+    </div>
+  </div>
+
+  <aside id="inspector">
+    <div class="panel-header">
+      <div>
+        <h2 id="ins-name">NOC — Visão Geral da Planta</h2>
+        <span class="model-tag" id="ins-model">Topologia original carregada (36 nós / 35 enlaces)</span>
+      </div>
+      <span class="status-pill status-online" id="ins-status">Operacional</span>
+    </div>
+    <div id="ins-body"></div>
+  </aside>
+</div>
+
+<script>
+const STORAGE_KEY = 'alcoolvale_noc_original_v4';
+const TELEMETRY_CFG_KEY = 'alcoolvale_noc_telemetry_cfg_v1';
+const AUTH_SESSION_KEY = 'alcoolvale_noc_auth_v1';
+const DEFAULT_API_BASE = 'https://noc.seudominio.com.br';
+let authState = { apiBase: DEFAULT_API_BASE, token: '', username: '', role: 'local' };
+
+function toggleApiConfig() {
+  const box = document.getElementById('api-config-box');
+  if (box) box.classList.toggle('open');
+}
+
+function loadAuthState() {
+  try {
+    const raw = sessionStorage.getItem(AUTH_SESSION_KEY);
+    if (raw) authState = Object.assign(authState, JSON.parse(raw));
+  } catch {}
+}
+
+function saveAuthState() {
+  try { sessionStorage.setItem(AUTH_SESSION_KEY, JSON.stringify(authState)); } catch {}
+}
+
+function canEdit() {
+  return authState.role === 'admin' || authState.role === 'local';
+}
+
+function applyRoleUi() {
+  const isAdmin = canEdit();
+  const editBtn = document.getElementById('btn-edit');
+  if (editBtn) editBtn.style.display = isAdmin ? '' : 'none';
+  if (!isAdmin && editMode) {
+    editMode = false;
+    document.getElementById('edit-banner')?.classList.remove('show');
+  }
+  const badge = document.getElementById('user-badge');
+  const logoutBtn = document.getElementById('btn-logout');
+  if (badge) {
+    badge.textContent = authState.role === 'local'
+      ? 'LOCAL'
+      : `${authState.username} (${authState.role.toUpperCase()})`;
+  }
+  if (logoutBtn) logoutBtn.style.display = authState.role === 'local' ? 'none' : '';
+}
+
+async function handleLogin(ev) {
+  ev.preventDefault();
+  const apiBase = (document.getElementById('login-api').value || authState.apiBase || DEFAULT_API_BASE).trim().replace(/\/+$/, '');
+  const username = document.getElementById('login-user').value.trim();
+  const password = document.getElementById('login-pass').value;
+  const errEl = document.getElementById('login-err');
+  errEl.classList.remove('show');
+
+  try {
+    const res = await fetch(`${apiBase}/api/login`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ username, password })
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
+
+    authState = { apiBase, token: data.token, username: data.username, role: data.role };
+    saveAuthState();
+
+    // Configura polling automático no mesmo servidor
+    telemetryCfg.mode = 'poll';
+    telemetryCfg.url = `${apiBase}/status.json`;
+    telemetryCfg.token = data.token;
+    telemetryCfg.intervalSec = telemetryCfg.intervalSec || 15;
+    saveTelemetryCfg();
+
+    document.getElementById('auth-overlay').classList.add('hidden');
+    applyRoleUi();
+
+    // Carrega topologia central do servidor se existir
+    try {
+      const tRes = await fetch(`${apiBase}/api/topology`, {
+        headers: { 'Authorization': `Bearer ${data.token}` },
+        cache: 'no-store'
+      });
+      if (tRes.ok) {
+        const tData = await tRes.json();
+        if (Array.isArray(tData.nodes) && Array.isArray(tData.links)) {
+          nodes = tData.nodes;
+          links = tData.links;
+          saveData();
+          pushLog('info', `Topologia sincronizada do servidor (${nodes.length} nós).`);
+        }
+      }
+    } catch {}
+
+    pushLog('info', `Login realizado: ${data.username} (${data.role.toUpperCase()}).`);
+    applyTelemetrySettings();
+  } catch (err) {
+    errEl.textContent = `Falha no login: ${err.message}`;
+    errEl.classList.add('show');
+  }
+}
+
+async function handleLogout() {
+  if (authState.apiBase && authState.token) {
+    try {
+      await fetch(`${authState.apiBase}/api/logout`, {
+        method: 'POST',
+        headers: { 'Authorization': `Bearer ${authState.token}` }
+      });
+    } catch {}
+  }
+  if (telemetryTimer) { clearInterval(telemetryTimer); telemetryTimer = null; }
+  sessionStorage.removeItem(AUTH_SESSION_KEY);
+  authState = { apiBase: '', token: '', username: '', role: 'local' };
+  document.getElementById('auth-overlay').classList.remove('hidden');
+  applyRoleUi();
+}
+
+async function saveTopologyToServer() {
+  if (authState.role !== 'admin' || !authState.apiBase || !authState.token) return false;
+  try {
+    const res = await fetch(`${authState.apiBase}/api/topology`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': `Bearer ${authState.token}`
+      },
+      body: JSON.stringify({ nodes, links })
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
+    pushLog('info', `Topologia salva no servidor (${data.targets} alvos monitorados).`);
+    render();
+    return true;
+  } catch (err) {
+    pushLog('warn', `Erro ao salvar no servidor: ${err.message}`);
+    render();
+    return false;
+  }
+}
+
+const DEFAULT_DATA = {
+  "nodes": [
+    { "id": "utm", "name": "UTM / Firewall", "model": "Gateway Terceiros", "type": "gateway", "ip": "Gateway Principal", "fw": "-", "uptime": "-", "x": 385, "y": 482, "ports": 0, "sfp": 0 },
+    { "id": "sw_core", "name": "Switch_Core_DC", "model": "USW 24 G2", "type": "switch", "ip": "192.168.2.56", "fw": "7.5.15", "uptime": "3d 22h 43m", "x": 578, "y": 484, "ports": 24, "sfp": 2 },
+    { "id": "sw_fibra", "name": "Switch_Fibra_DC", "model": "USW Aggregation", "type": "agg", "ip": "192.168.2.29", "fw": "7.5.15", "uptime": "3d 22h 43m", "x": 580, "y": 665, "ports": 0, "sfp": 8 },
+    { "id": "ap_ti", "name": "AP_TI_ADMINISTRAÇÃO", "model": "UAP AC LR", "type": "ap", "ip": "192.168.2.72", "fw": "6.8.2", "uptime": "3d 22h 43m", "x": 1026, "y": 507 },
+    { "id": "ap_rh", "name": "AP_RH_ADMINISTRAÇÃO", "model": "UAP AC LR", "type": "ap", "ip": "192.168.2.227", "fw": "6.8.2", "uptime": "3d 22h 42m", "x": 750, "y": 515 },
+    { "id": "ap_dir", "name": "AP_DIRETORIA", "model": "U7 Pro", "type": "ap", "ip": "192.168.2.186", "fw": "8.7.11", "uptime": "3d 22h 43m", "x": 891, "y": 510 },
+    { "id": "sw_ref", "name": "Switch_Refeitorio_DGT", "model": "USW 24 G2", "type": "switch", "ip": "192.168.2.235", "fw": "7.5.15", "uptime": "3h 25m", "x": 583, "y": 248, "ports": 24, "sfp": 2 },
+    { "id": "ap_ref", "name": "AP_REFEITORIO", "model": "U6 Pro", "type": "ap", "ip": "192.168.2.161", "fw": "6.8.2", "uptime": "3h 25m", "x": 471, "y": 247 },
+    { "id": "sw_pcm", "name": "INDUSTRIA_Switch_PCM", "model": "USW 24 G2", "type": "switch", "ip": "192.168.2.11", "fw": "7.5.15", "uptime": "8h 26m", "x": 908, "y": 128, "ports": 24, "sfp": 2 },
+    { "id": "sw_auto", "name": "INDUSTRIA_Switch_Automação", "model": "USW 24 G2", "type": "switch", "ip": "192.168.2.226", "fw": "7.5.15", "uptime": "3h 25m", "x": 1525, "y": 130, "ports": 24, "sfp": 2 },
+    { "id": "sw_sesmt", "name": "Switch_Sesmt", "model": "USW 24 PoE", "type": "switch", "ip": "192.168.2.25", "fw": "7.5.15", "uptime": "3d 22h 42m", "x": 322, "y": 1, "ports": 24, "sfp": 2 },
+    { "id": "ap_sesmt", "name": "AP_SESMT", "model": "U7 Pro", "type": "ap", "ip": "192.168.2.16", "fw": "8.7.11", "uptime": "3d 22h 41m", "x": 327, "y": 53 },
+    { "id": "sw_ba_nova", "name": "Switch_Ba_Nova", "model": "USW 24 G2", "type": "switch", "ip": "192.168.2.232", "fw": "7.5.15", "uptime": "7d 11h 31m", "x": 574, "y": 1425, "ports": 24, "sfp": 2 },
+    { "id": "sw_ba_ant", "name": "Switch_Ba_Antiga", "model": "USW 24 G2", "type": "switch", "ip": "192.168.2.229", "fw": "7.5.15", "uptime": "3d 22h 42m", "x": 869, "y": 735, "ports": 24, "sfp": 2 },
+    { "id": "ap_ba_ant", "name": "AP_BA_ANTIGA", "model": "U7 Pro", "type": "ap", "ip": "192.168.2.190", "fw": "8.7.11", "uptime": "3d 22h 42m", "x": 990, "y": 733 },
+    { "id": "sw_sup", "name": "Switch_Suprimentos", "model": "USW 24 G2", "type": "switch", "ip": "192.168.2.233", "fw": "7.5.10", "uptime": "3d 22h 42m", "x": 1296, "y": 1046, "ports": 24, "sfp": 2 },
+    { "id": "ap_pcm_agr", "name": "AP_PCM_AGR", "model": "UAP AC LR", "type": "ap", "ip": "192.168.2.96", "fw": "6.8.2", "uptime": "3h 25m", "x": 1415, "y": 1009 },
+    { "id": "ap_sup", "name": "AP_SUPRIMENTOS", "model": "U6 Pro", "type": "ap", "ip": "192.168.2.141", "fw": "6.8.2", "uptime": "3h 25m", "x": 1348, "y": 1089 },
+    { "id": "sw_transp", "name": "Switch_Transporte", "model": "USW 24 G2", "type": "switch", "ip": "192.168.2.108", "fw": "7.5.10", "uptime": "3d 22h 43m", "x": 1049, "y": 1190, "ports": 24, "sfp": 2 },
+    { "id": "ap_coa", "name": "AP_COA", "model": "U7 Pro", "type": "ap", "ip": "192.168.2.238", "fw": "8.7.11", "uptime": "3d 22h 43m", "x": 1163, "y": 1217 },
+    { "id": "sw_port", "name": "Switch_Portaria", "model": "USW 24 PoE", "type": "switch", "ip": "192.168.2.48", "fw": "7.5.10", "uptime": "3d 22h 42m", "x": 94, "y": 1012, "ports": 24, "sfp": 2, "warn": "Porta 22: alta taxa de pacotes descartados (19:04)" },
+    { "id": "ap_port", "name": "AP_PORTARIA", "model": "U6 LR", "type": "ap", "ip": "192.168.2.81", "fw": "6.7.57", "uptime": "3d 22h 41m", "x": 45, "y": 936 },
+    { "id": "sw_posto", "name": "Switch_Posto", "model": "USW 24 PoE", "type": "switch", "ip": "192.168.2.28", "fw": "7.5.10", "uptime": "3h 4m", "x": -176, "y": 1289, "ports": 24, "sfp": 2, "warn": "Queda breve registrada às 16:56 (reconectado às 16:58)" },
+    { "id": "ap_calda", "name": "AP_CALDA_PRONTA", "model": "UAP AC LR", "type": "ap", "ip": "192.168.80.8", "fw": "6.8.2", "uptime": "3h 24m", "x": 1374, "y": 617 },
+    { "id": "ap_alm", "name": "AP_ALM_IND", "model": "U6 LR", "type": "ap", "ip": "192.168.80.11", "fw": "6.7.57", "uptime": "3d 22h 40m", "x": 2103, "y": 167, "warn": "Uplink operando em FE (100 Mbps) em vez de GbE" },
+    { "id": "ap_posto", "name": "AP_POSTO", "model": "U7 Pro", "type": "ap", "ip": "192.168.80.16", "fw": "8.7.11", "uptime": "3h 4m", "x": -66, "y": 1319 },
+    { "id": "ap_pcm_ind", "name": "AP_PCM_IND", "model": "U7 Pro", "type": "ap", "ip": "192.168.80.17", "fw": "8.7.11", "uptime": "8h 25m", "x": 982, "y": 172 },
+    { "id": "sw_bkp5", "name": "SwitchUbntBKP05", "model": "USW 24 G2", "type": "switch", "ip": "192.168.2.236", "fw": "Atualizado", "uptime": "-", "x": 2096, "y": 824, "ports": 24, "sfp": 2, "baseOffline": true },
+    { "id": "sw_bkp6", "name": "SwitchUbntBKP06", "model": "USW 24 G2", "type": "switch", "ip": "192.168.2.237", "fw": "Atualizado", "uptime": "-", "x": 2099, "y": 898, "ports": 24, "sfp": 2, "baseOffline": true },
+    { "id": "n_1797379992163", "name": "Calda Pronta", "type": "switch", "model": "USW 24 G2", "ip": "192.168.2.XX", "fw": "-", "uptime": "Novo", "x": 1305, "y": 575, "ports": 24, "sfp": 2 },
+    { "id": "n_1797382255355", "name": "Switch Vestiario", "type": "switch", "model": "USW 24 G2", "ip": "192.168.2.x", "fw": "-", "uptime": "Novo", "x": 114, "y": 222, "ports": 24, "sfp": 2 },
+    { "id": "n_1797383142034", "name": "Switch_Alm_Ind", "type": "switch", "model": "USW 24 G2", "ip": "192.168.2.x", "fw": "-", "uptime": "Novo", "x": 1991, "y": 130, "ports": 24, "sfp": 2 },
+    { "id": "n_1797419139984", "name": "Herbicida", "type": "switch", "model": "USW 24 G2", "ip": "192.168.2.XX", "fw": "-", "uptime": "Novo", "x": 1775, "y": 584, "ports": 24, "sfp": 2 },
+    { "id": "n_1797422118746", "name": "Switch Intelbras", "type": "switch", "model": "2404", "ip": "192.168.2.XX", "fw": "-", "uptime": "Novo", "x": 908, "y": 397, "ports": 24, "sfp": 2 },
+    { "id": "n_1797422613614", "name": "Vinhaça", "type": "edge", "model": "USW 24 G2", "ip": "192.168.2.15", "fw": "-", "uptime": "Novo", "x": 2017, "y": -14, "ports": 24, "sfp": 0 },
+    { "id": "n_1797422740150", "name": "Chacara", "type": "edge", "model": "USW 24 G2", "ip": "192.168.2.XX", "fw": "-", "uptime": "Novo", "x": 2282, "y": -70, "ports": 24, "sfp": 0 }
+  ],
+  "links": [
+    { "id": "l_utm_core", "from": "utm", "to": "sw_core", "speed": "gbe", "fromPort": "P1", "toPort": 1 },
+    { "id": "l_core_fibra", "from": "sw_core", "to": "sw_fibra", "speed": "fiber", "fromPort": 25, "toPort": 1 },
+    { "id": "l_core_apti", "from": "sw_core", "to": "ap_ti", "speed": "gbe", "fromPort": 7, "toPort": "LAN" },
+    { "id": "l_core_aprh", "from": "sw_core", "to": "ap_rh", "speed": "gbe", "fromPort": 14, "toPort": "LAN" },
+    { "id": "l_core_apdir", "from": "sw_core", "to": "ap_dir", "speed": "gbe", "fromPort": 18, "toPort": "LAN" },
+    { "id": "l_core_ref", "from": "sw_core", "to": "sw_ref", "speed": "gbe", "fromPort": 4, "toPort": 1 },
+    { "id": "l_core_pcm", "from": "sw_core", "to": "sw_pcm", "speed": "gbe", "fromPort": 8, "toPort": 3 },
+    { "id": "l_ref_ap", "from": "sw_ref", "to": "ap_ref", "speed": "gbe", "fromPort": 5, "toPort": "LAN" },
+    { "id": "l_pcm_auto", "from": "sw_pcm", "to": "sw_auto", "speed": "gbe", "fromPort": 1, "toPort": 1 },
+    { "id": "l_pcm_sesmt", "from": "sw_pcm", "to": "sw_sesmt", "speed": "fiber", "fromPort": 7, "toPort": 24 },
+    { "id": "l_sesmt_ap", "from": "sw_sesmt", "to": "ap_sesmt", "speed": "gbe", "fromPort": 16, "toPort": "LAN" },
+    { "id": "l_fib_banova_1", "from": "sw_fibra", "to": "sw_ba_nova", "speed": "fiber", "fromPort": 2, "toPort": 25 },
+    { "id": "l_fib_banova_stp", "from": "sw_fibra", "to": "sw_ba_nova", "speed": "fiber", "fromPort": 4, "toPort": 26, "stpBlocked": true, "curve": 45 },
+    { "id": "l_fib_baant", "from": "sw_fibra", "to": "sw_ba_ant", "speed": "fiber", "fromPort": 3, "toPort": 25 },
+    { "id": "l_baant_ap", "from": "sw_ba_ant", "to": "ap_ba_ant", "speed": "gbe", "fromPort": 6, "toPort": "LAN" },
+    { "id": "l_baant_sup", "from": "sw_ba_ant", "to": "sw_sup", "speed": "fiber", "fromPort": 26, "toPort": 25 },
+    { "id": "l_sup_ap1", "from": "sw_sup", "to": "ap_pcm_agr", "speed": "gbe", "fromPort": 8, "toPort": "LAN" },
+    { "id": "l_sup_ap2", "from": "sw_sup", "to": "ap_sup", "speed": "gbe", "fromPort": 19, "toPort": "LAN" },
+    { "id": "l_sup_transp", "from": "sw_sup", "to": "sw_transp", "speed": "fiber", "fromPort": 26, "toPort": 25 },
+    { "id": "l_transp_ap", "from": "sw_transp", "to": "ap_coa", "speed": "gbe", "fromPort": 2, "toPort": "LAN" },
+    { "id": "l_transp_port", "from": "sw_transp", "to": "sw_port", "speed": "fiber", "fromPort": 26, "toPort": 25 },
+    { "id": "l_port_ap", "from": "sw_port", "to": "ap_port", "speed": "gbe", "fromPort": 16, "toPort": "LAN" },
+    { "id": "l_port_posto", "from": "sw_port", "to": "sw_posto", "speed": "gbe", "fromPort": 2, "toPort": 7 },
+    { "id": "l_fib_port_stp", "from": "sw_fibra", "to": "sw_port", "speed": "fiber", "fromPort": 5, "toPort": 26, "stpBlocked": true, "curve": -185 },
+    { "id": "l_1797380171231", "from": "sw_ba_ant", "to": "n_1797379992163", "fromPort": 4, "toPort": 1, "speed": "fiber", "stpBlocked": false },
+    { "id": "l_1797380436230", "from": "ap_pcm_ind", "to": "sw_pcm", "fromPort": 1, "toPort": 25, "speed": "gbe", "stpBlocked": false },
+    { "id": "l_1797381494953", "from": "ap_posto", "to": "sw_posto", "fromPort": 1, "toPort": 14, "speed": "gbe", "stpBlocked": false },
+    { "id": "l_1797381578005", "from": "ap_calda", "to": "n_1797379992163", "fromPort": 1, "toPort": 25, "speed": "fiber", "stpBlocked": false },
+    { "id": "l_1797382318141", "from": "n_1797382255355", "to": "sw_core", "fromPort": 1, "toPort": 9, "speed": "gbe", "stpBlocked": false },
+    { "id": "l_1797383230923", "from": "n_1797383142034", "to": "sw_auto", "fromPort": 1, "toPort": 6, "speed": "gbe", "stpBlocked": false },
+    { "id": "l_1797383308566", "from": "ap_alm", "to": "n_1797383142034", "fromPort": 1, "toPort": 25, "speed": "fiber", "stpBlocked": false },
+    { "id": "l_1797419592499", "from": "n_1797419139984", "to": "n_1797379992163", "fromPort": 10, "toPort": 10, "speed": "gbe", "stpBlocked": false },
+    { "id": "l_1797422252258", "from": "n_1797422118746", "to": "sw_core", "fromPort": 1, "toPort": 13, "speed": "gbe", "stpBlocked": false },
+    { "id": "l_1797422650702", "from": "n_1797422613614", "to": "n_1797383142034", "fromPort": 1, "toPort": 20, "speed": "gbe", "stpBlocked": false },
+    { "id": "l_1797422816173", "from": "n_1797422740150", "to": "n_1797383142034", "fromPort": 1, "toPort": 14, "speed": "gbe", "stpBlocked": false }
+  ]
+};
+const DEFAULT_NODES = DEFAULT_DATA.nodes;
+const DEFAULT_LINKS = DEFAULT_DATA.links;
+
+let nodes = [];
+let links = [];
+let eventLogs = [
+  { ts: '19:04:12', cls: 'warn', msg: 'Switch_Portaria P22: pacotes descartados acima do limiar.' },
+  { ts: '16:58:03', cls: 'info', msg: 'Switch_Posto: reconectado após oscilação às 16:56.' },
+  { ts: '00:00:01', cls: 'stp', msg: 'Topologia original carregada sem alterações (RSTP em standby).' }
+];
+
+// Estado de conexão de telemetria online (Polling JSON HTTP/HTTPS)
+let telemetryCfg = { mode: 'sim', url: '', intervalSec: 15, token: '' };
+let telemetryTimer = null;
+
+function loadTelemetryCfg() {
+  try {
+    const raw = localStorage.getItem(TELEMETRY_CFG_KEY);
+    if (raw) telemetryCfg = Object.assign(telemetryCfg, JSON.parse(raw));
+  } catch {}
+}
+
+function saveTelemetryCfg() {
+  try {
+    localStorage.setItem(TELEMETRY_CFG_KEY, JSON.stringify(telemetryCfg));
+  } catch {}
+}
+
+function setLiveBadge(text, isWarn = false) {
+  const el = document.getElementById('kpi-live-state');
+  const badge = document.getElementById('kpi-live-badge');
+  if (el) el.textContent = text;
+  if (badge) {
+    badge.classList.toggle('noc-warn', isWarn);
+    badge.classList.toggle('noc-ok', !isWarn);
+  }
+}
+
+async function pollTelemetryOnce() {
+  if (telemetryCfg.mode !== 'poll' || !telemetryCfg.url) return;
+  try {
+    const headers = {};
+    if (telemetryCfg.token) headers['Authorization'] = `Bearer ${telemetryCfg.token}`;
+    const res = await fetch(telemetryCfg.url, { headers, cache: 'no-store' });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const payload = await res.json();
+    window.NOC_API.ingestTelemetry(payload);
+    setLiveBadge('ONLINE', false);
+  } catch (err) {
+    setLiveBadge('ERRO/OFF', true);
+    pushLog('warn', `Falha no polling de telemetria: ${err.message}`);
+  }
+}
+
+function applyTelemetrySettings() {
+  if (telemetryTimer) { clearInterval(telemetryTimer); telemetryTimer = null; }
+  const modeEl = document.getElementById('tel-mode');
+  const urlEl = document.getElementById('tel-url');
+  const intEl = document.getElementById('tel-int');
+  const tokEl = document.getElementById('tel-token');
+  if (modeEl && urlEl && intEl && tokEl) {
+    telemetryCfg.mode = modeEl.value;
+    telemetryCfg.url = urlEl.value.trim();
+    telemetryCfg.intervalSec = Math.max(5, parseInt(intEl.value, 10) || 15);
+    telemetryCfg.token = tokEl.value.trim();
+    saveTelemetryCfg();
+  }
+  if (telemetryCfg.mode === 'poll' && telemetryCfg.url) {
+    setLiveBadge('CONECTANDO', true);
+    pushLog('info', `Conectando telemetria JSON: ${telemetryCfg.url} (${telemetryCfg.intervalSec}s)`);
+    pollTelemetryOnce();
+    telemetryTimer = setInterval(pollTelemetryOnce, telemetryCfg.intervalSec * 1000);
+  } else {
+    setLiveBadge('SIMULADA', false);
+    pushLog('info', 'Telemetria voltou para o modo SIMULADO.');
+  }
+  render();
+}
+
+function pushLog(cls, msg) {
+  const now = new Date();
+  const ts = now.toTimeString().slice(0, 8);
+  eventLogs.unshift({ ts, cls, msg });
+  if (eventLogs.length > 40) eventLogs.pop();
+}
+
+function loadData() {
+  const saved = localStorage.getItem(STORAGE_KEY);
+  if (saved) {
+    try {
+      const parsed = JSON.parse(saved);
+      if (Array.isArray(parsed.nodes) && Array.isArray(parsed.links)) {
+        nodes = parsed.nodes;
+        links = parsed.links;
+        return;
+      }
+    } catch {}
+  }
+  nodes = JSON.parse(JSON.stringify(DEFAULT_NODES));
+  links = JSON.parse(JSON.stringify(DEFAULT_LINKS));
+}
+
+function saveData() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify({ nodes, links }));
+}
+
+loadData();
+loadTelemetryCfg();
+
+const manualOff = new Set();
+const cutLinks = new Set();
+nodes.forEach(n => { if (n.baseOffline) manualOff.add(n.id); });
+
+let selectedNodeId = null;
+let selectedLinkId = null;
+let filterMode = 'all';
+let diagMode = false;
+let editMode = false;
+let nocLive = true;
+let prevActiveStp = new Set();
+let prevOffline = new Set();
+
+function getNodeMap() {
+  return Object.fromEntries(nodes.map(n => [n.id, n]));
+}
+
+function computeNetworkState() {
+  const adjPrimary = {};
+  nodes.forEach(n => { adjPrimary[n.id] = []; });
+
+  for (const l of links) {
+    if (cutLinks.has(l.id)) continue;
+    if (manualOff.has(l.from) || manualOff.has(l.to)) continue;
+    if (!l.stpBlocked) {
+      adjPrimary[l.from].push({ to: l.to, link: l });
+      adjPrimary[l.to].push({ to: l.from, link: l });
+    }
+  }
+
+  const reachable = new Set();
+  const activeStpLinks = new Set();
+
+  if (!manualOff.has('utm')) {
+    const q = ['utm'];
+    reachable.add('utm');
+    while (q.length) {
+      const u = q.shift();
+      for (const edge of (adjPrimary[u] || [])) {
+        if (!reachable.has(edge.to)) {
+          reachable.add(edge.to);
+          q.push(edge.to);
+        }
+      }
+    }
+
+    let converged = true;
+    while (converged) {
+      converged = false;
+      for (const l of links) {
+        if (!l.stpBlocked || cutLinks.has(l.id)) continue;
+        if (manualOff.has(l.from) || manualOff.has(l.to)) continue;
+        const fromReach = reachable.has(l.from);
+        const toReach = reachable.has(l.to);
+        if (fromReach !== toReach) {
+          activeStpLinks.add(l.id);
+          const seed = fromReach ? l.to : l.from;
+          reachable.add(seed);
+          const q2 = [seed];
+          while (q2.length) {
+            const u = q2.shift();
+            for (const edge of (adjPrimary[u] || [])) {
+              if (!reachable.has(edge.to)) {
+                reachable.add(edge.to);
+                q2.push(edge.to);
+              }
+            }
+          }
+          converged = true;
+        }
+      }
+    }
+  }
+
+  const offlineSet = new Set();
+  nodes.forEach(n => {
+    if (!reachable.has(n.id)) offlineSet.add(n.id);
+  });
+
+  activeStpLinks.forEach(id => {
+    if (!prevActiveStp.has(id)) {
+      const l = links.find(x => x.id === id);
+      if (l) pushLog('stp', `FAILOVER RSTP ATIVO: enlace ${l.from} ↔ ${l.to} assumiu tráfego.`);
+    }
+  });
+  offlineSet.forEach(id => {
+    if (!prevOffline.has(id)) {
+      const n = nodes.find(x => x.id === id);
+      if (n && !n.baseOffline) pushLog('crit', `NÓ OFFLINE: ${n.name} (${n.ip}) sem alcançabilidade.`);
+    }
+  });
+  prevActiveStp = new Set(activeStpLinks);
+  prevOffline = new Set(offlineSet);
+
+  return { offlineSet, activeStpLinks };
+}
+
+function linkPath(a, b, curve = 0) {
+  if (curve !== 0) {
+    const cx = Math.max(a.x, b.x) - curve;
+    const cy = (a.y + b.y) / 2;
+    return `M ${a.x} ${a.y} Q ${cx} ${cy}, ${b.x} ${b.y}`;
+  }
+  const my = (a.y + b.y) / 2;
+  return `M ${a.x} ${a.y} C ${a.x} ${my}, ${b.x} ${my}, ${b.x} ${b.y}`;
+}
+
+function isBackboneOrRf(type) {
+  return type !== 'ap';
+}
+
+function render() {
+  const nodeMap = getNodeMap();
+  const { offlineSet, activeStpLinks } = computeNetworkState();
+  const linksLayer = document.getElementById('links-layer');
+  const nodesLayer = document.getElementById('nodes-layer');
+  linksLayer.innerHTML = '';
+  nodesLayer.innerHTML = '';
+
+  for (const l of links) {
+    const a = nodeMap[l.from];
+    const b = nodeMap[l.to];
+    if (!a || !b) continue;
+    if (filterMode === 'switches' && (!isBackboneOrRf(a.type) || !isBackboneOrRf(b.type))) continue;
+
+    const isCut = cutLinks.has(l.id);
+    const endpointsOff = offlineSet.has(l.from) || offlineSet.has(l.to);
+    const isStpStandby = l.stpBlocked && !activeStpLinks.has(l.id) && !isCut && !endpointsOff;
+    const isStpUp = l.stpBlocked && activeStpLinks.has(l.id) && !isCut;
+    const isFlowing = !isCut && !endpointsOff && (!l.stpBlocked || isStpUp);
+
+    const d = linkPath(a, b, l.curve || 0);
+
+    const base = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    base.setAttribute('d', d);
+    let baseCls = `link-base link-${l.speed}`;
+    if (isCut || endpointsOff) baseCls = 'link-base link-offline';
+    else if (isStpUp) baseCls = 'link-base link-stp-active';
+    else if (isStpStandby) baseCls = 'link-base link-stp-blocked';
+    base.setAttribute('class', baseCls);
+    if (diagMode && l.warn) base.setAttribute('style', 'stroke:#ef4444; stroke-width:3.5;');
+    if (selectedLinkId === l.id) base.setAttribute('style', 'stroke:#fff; stroke-width:4.5;');
+    linksLayer.appendChild(base);
+
+    const flow = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    flow.setAttribute('d', d);
+    flow.setAttribute('class', `link-flow ${isStpUp ? 'flow-stp' : 'flow-' + l.speed} ${isFlowing ? '' : 'flow-paused'}`);
+    linksLayer.appendChild(flow);
+
+    const hit = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    hit.setAttribute('d', d);
+    hit.setAttribute('class', 'link-hit');
+    hit.onclick = (e) => {
+      e.stopPropagation();
+      selectedNodeId = null;
+      selectedLinkId = l.id;
+      render();
+    };
+    linksLayer.appendChild(hit);
+
+    const mx = l.curve ? (Math.max(a.x, b.x) - l.curve * 0.55) : ((a.x + b.x) / 2);
+    const my = (a.y + b.y) / 2;
+
+    if (l.stpBlocked) {
+      const tag = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+      tag.setAttribute('x', mx);
+      tag.setAttribute('y', my);
+      tag.setAttribute('text-anchor', 'middle');
+      tag.setAttribute('class', 'link-tag');
+      tag.textContent = isCut ? 'FIBRA CORTADA' : (isStpUp ? '⚡ FAILOVER STP ATIVO' : 'STP STANDBY (LOOP)');
+      linksLayer.appendChild(tag);
+    } else if (l.speed === 'radio') {
+      const rfTag = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+      rfTag.setAttribute('x', mx);
+      rfTag.setAttribute('y', my - 6);
+      rfTag.setAttribute('text-anchor', 'middle');
+      rfTag.setAttribute('class', 'link-rf-tag');
+      rfTag.textContent = isCut ? 'RF LINK DOWN' : '📡 PtP 5GHz';
+      linksLayer.appendChild(rfTag);
+    }
+
+    if (l.hasConverter) {
+      const mcG = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+      mcG.setAttribute('class', 'link-mc-badge');
+      const badgeY = l.stpBlocked ? my + 14 : (l.speed === 'radio' ? my + 12 : my);
+      mcG.setAttribute('transform', `translate(${mx}, ${badgeY})`);
+      mcG.style.cursor = 'pointer';
+      mcG.onclick = (e) => {
+        e.stopPropagation();
+        selectedNodeId = null;
+        selectedLinkId = l.id;
+        render();
+      };
+
+      const rect = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+      rect.setAttribute('x', -24);
+      rect.setAttribute('y', -9);
+      rect.setAttribute('width', 48);
+      rect.setAttribute('height', 18);
+      rect.setAttribute('rx', 5);
+      mcG.appendChild(rect);
+
+      const txt = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+      txt.setAttribute('text-anchor', 'middle');
+      txt.setAttribute('y', 3);
+      txt.textContent = 'FO⇄RJ';
+      mcG.appendChild(txt);
+
+      linksLayer.appendChild(mcG);
+    }
+  }
+
+  for (const n of nodes) {
+    if (filterMode === 'switches' && !isBackboneOrRf(n.type)) continue;
+
+    const isOff = offlineSet.has(n.id);
+    const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+    let cls = `node type-${n.type}`;
+    if (isOff) cls += ' is-offline';
+    if (diagMode && n.warn) cls += ' is-warning';
+    if (selectedNodeId === n.id) cls += ' selected';
+    g.setAttribute('class', cls);
+    g.setAttribute('transform', `translate(${n.x}, ${n.y})`);
+
+    g.onmousedown = (e) => {
+      if (!editMode) return;
+      e.stopPropagation();
+      dragNodeId = n.id;
+    };
+    g.onclick = (e) => {
+      e.stopPropagation();
+      selectedLinkId = null;
+      selectedNodeId = n.id;
+      render();
+    };
+
+    if (n.type === 'ap') {
+      const outer = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+      outer.setAttribute('class', 'node-shape');
+      outer.setAttribute('r', 23);
+      g.appendChild(outer);
+
+      const ring = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+      ring.setAttribute('r', 11.5);
+      ring.setAttribute('fill', 'none');
+      ring.setAttribute('stroke', isOff ? '#ef4444' : '#a855f7');
+      ring.setAttribute('stroke-width', '2.5');
+      g.appendChild(ring);
+
+      const dot = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+      dot.setAttribute('r', 3.5);
+      dot.setAttribute('fill', isOff ? '#ef4444' : '#e9d5ff');
+      g.appendChild(dot);
+
+      const labelBg = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+      labelBg.setAttribute('x', -68);
+      labelBg.setAttribute('y', 26);
+      labelBg.setAttribute('width', 136);
+      labelBg.setAttribute('height', 25);
+      labelBg.setAttribute('rx', 5);
+      labelBg.setAttribute('fill', 'rgba(7,11,20,0.88)');
+      labelBg.setAttribute('stroke', 'rgba(30,45,77,0.8)');
+      g.appendChild(labelBg);
+
+      const t1 = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+      t1.setAttribute('class', 'node-title');
+      t1.setAttribute('text-anchor', 'middle');
+      t1.setAttribute('y', 38);
+      t1.textContent = n.name.length > 20 ? n.name.slice(0, 19) + '…' : n.name;
+      g.appendChild(t1);
+
+      const t2 = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+      t2.setAttribute('class', 'node-sub');
+      t2.setAttribute('text-anchor', 'middle');
+      t2.setAttribute('y', 48);
+      t2.textContent = `${n.model} • ${n.ip}`;
+      g.appendChild(t2);
+    } else if (n.type === 'radio') {
+      const poly = document.createElementNS('http://www.w3.org/2000/svg', 'polygon');
+      poly.setAttribute('class', 'node-shape');
+      poly.setAttribute('points', '0,-27 32,0 0,27 -32,0');
+      g.appendChild(poly);
+
+      const arc = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+      arc.setAttribute('r', 8);
+      arc.setAttribute('fill', 'none');
+      arc.setAttribute('stroke', isOff ? '#ef4444' : '#38bdf8');
+      arc.setAttribute('stroke-width', '2');
+      g.appendChild(arc);
+
+      const t1 = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+      t1.setAttribute('class', 'node-title');
+      t1.setAttribute('text-anchor', 'middle');
+      t1.setAttribute('y', 39);
+      t1.textContent = n.name.length > 22 ? n.name.slice(0, 21) + '…' : n.name;
+      g.appendChild(t1);
+
+      const t2 = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+      t2.setAttribute('class', 'node-sub');
+      t2.setAttribute('text-anchor', 'middle');
+      t2.setAttribute('y', 49);
+      t2.textContent = `${n.rssi || '-58 dBm'} • ${n.ip}`;
+      g.appendChild(t2);
+    } else if (n.type === 'converter') {
+      const w = 172, h = 46;
+      const rect = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+      rect.setAttribute('class', 'node-shape');
+      rect.setAttribute('x', -w / 2);
+      rect.setAttribute('y', -h / 2);
+      rect.setAttribute('width', w);
+      rect.setAttribute('height', h);
+      rect.setAttribute('rx', 8);
+      g.appendChild(rect);
+
+      const bar = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+      bar.setAttribute('x', -w / 2 + 5);
+      bar.setAttribute('y', -h / 2 + 6);
+      bar.setAttribute('width', 5);
+      bar.setAttribute('height', h - 12);
+      bar.setAttribute('rx', 2);
+      bar.setAttribute('fill', isOff ? '#ef4444' : '#2dd4bf');
+      g.appendChild(bar);
+
+      const t1 = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+      t1.setAttribute('class', 'node-title');
+      t1.setAttribute('x', -w / 2 + 16);
+      t1.setAttribute('y', -3);
+      t1.textContent = n.name.length > 21 ? n.name.slice(0, 20) + '…' : n.name;
+      g.appendChild(t1);
+
+      const t2 = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+      t2.setAttribute('class', 'node-sub');
+      t2.setAttribute('x', -w / 2 + 16);
+      t2.setAttribute('y', 11);
+      t2.textContent = `${n.rxPower || '-9.4 dBm'} • ${n.model}`;
+      g.appendChild(t2);
+    } else {
+      const w = 186, h = 54;
+      const rect = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+      rect.setAttribute('class', 'node-shape');
+      rect.setAttribute('x', -w / 2);
+      rect.setAttribute('y', -h / 2);
+      rect.setAttribute('width', w);
+      rect.setAttribute('height', h);
+      rect.setAttribute('rx', n.type === 'gateway' || n.type === 'edge' ? 14 : 5);
+      g.appendChild(rect);
+
+      const accentColor = isOff ? '#ef4444' : (n.type === 'agg' ? '#38bdf8' : n.type === 'gateway' ? '#10b981' : n.type === 'edge' ? '#f59e0b' : '#00d4ff');
+      const bar = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+      bar.setAttribute('x', -w / 2 + 5);
+      bar.setAttribute('y', -h / 2 + 6);
+      bar.setAttribute('width', 5);
+      bar.setAttribute('height', h - 12);
+      bar.setAttribute('rx', 2);
+      bar.setAttribute('fill', accentColor);
+      g.appendChild(bar);
+
+      if (n.type === 'switch' || n.type === 'agg') {
+        for (let i = 0; i < 8; i++) {
+          const p = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+          p.setAttribute('x', -w / 2 + 18 + i * 9);
+          p.setAttribute('y', h / 2 - 9);
+          p.setAttribute('width', 6);
+          p.setAttribute('height', 4);
+          p.setAttribute('fill', isOff ? '#334155' : '#1e3a5f');
+          g.appendChild(p);
+        }
+      }
+
+      const t1 = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+      t1.setAttribute('class', 'node-title');
+      t1.setAttribute('x', -w / 2 + 17);
+      t1.setAttribute('y', -4);
+      t1.textContent = n.name.length > 23 ? n.name.slice(0, 22) + '…' : n.name;
+      g.appendChild(t1);
+
+      const t2 = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+      t2.setAttribute('class', 'node-sub');
+      t2.setAttribute('x', -w / 2 + 17);
+      t2.setAttribute('y', 11);
+      t2.textContent = `${n.model} • ${n.ip}`;
+      g.appendChild(t2);
+    }
+
+    nodesLayer.appendChild(g);
+  }
+
+  const switches = nodes.filter(n => n.type === 'switch' || n.type === 'agg');
+  const aps = nodes.filter(n => n.type === 'ap');
+  const rfAndMc = nodes.filter(n => n.type === 'radio' || n.type === 'converter');
+  document.getElementById('kpi-sw').textContent = `${switches.filter(n => !offlineSet.has(n.id)).length}/${switches.length}`;
+  document.getElementById('kpi-ap').textContent = `${aps.filter(n => !offlineSet.has(n.id)).length}/${aps.length}`;
+  document.getElementById('kpi-rf').textContent = `${rfAndMc.filter(n => !offlineSet.has(n.id)).length}/${rfAndMc.length}`;
+
+  const stpWrap = document.getElementById('kpi-stp-wrap');
+  if (activeStpLinks.size > 0) {
+    stpWrap.style.display = 'flex';
+    document.getElementById('kpi-stp').textContent = activeStpLinks.size;
+  } else {
+    stpWrap.style.display = 'none';
+  }
+
+  const baseOff = nodes.filter(n => n.baseOffline).length;
+  const impacted = Math.max(0, offlineSet.size - baseOff);
+  const impWrap = document.getElementById('kpi-impact-wrap');
+  if (impacted > 0) {
+    impWrap.style.display = 'flex';
+    document.getElementById('kpi-impact').textContent = impacted;
+  } else {
+    impWrap.style.display = 'none';
+  }
+
+  renderInspector(offlineSet, activeStpLinks);
+}
+
+function renderInspector(offlineSet, activeStpLinks) {
+  const nodeMap = getNodeMap();
+  const body = document.getElementById('ins-body');
+  const titleEl = document.getElementById('ins-name');
+  const modelEl = document.getElementById('ins-model');
+  const statusEl = document.getElementById('ins-status');
+
+  if (selectedLinkId) {
+    const l = links.find(x => x.id === selectedLinkId);
+    if (!l) { selectedLinkId = null; return render(); }
+    const a = nodeMap[l.from], b = nodeMap[l.to];
+    const isCut = cutLinks.has(l.id);
+    const isStpUp = activeStpLinks.has(l.id);
+
+    titleEl.textContent = `${a.name} ↔ ${b.name}`;
+    modelEl.textContent = `${l.speed.toUpperCase()} • Portas ${l.fromPort} ↔ ${l.toPort}`;
+    statusEl.textContent = isCut ? 'Cortada' : (isStpUp ? 'STP Failover Ativo' : (l.stpBlocked ? 'STP Standby' : 'Ativa'));
+    statusEl.className = `status-pill ${isCut ? 'status-offline' : (l.stpBlocked ? 'status-stp' : 'status-online')}`;
+
+    let html = `
+      <button class="power-btn ${isCut ? 'turn-on' : 'turn-off'}" onclick="toggleCutLink('${l.id}')">
+        ${isCut ? '🔗 Reconectar Enlace / Fibra / RF' : '✂ Simular Rompimento / Perda de Enlace'}
+      </button>
+    `;
+    if (l.speed === 'radio') {
+      html += `<div class="box-info box-rf"><strong>Enlace Via Rádio (PtP/PtMP):</strong> ${l.rfInfo || '5 GHz / 60 GHz'} • Visada direta (LOS), zona de Fresnel e chuva/interferência impactam RSSI e throughput.</div>`;
+    }
+    html += `
+      <label class="check-row">
+        <input type="checkbox" ${l.hasConverter ? 'checked' : ''} onchange="toggleLinkConverter('${l.id}')" />
+        <span><strong>Conversor de Fibra neste trecho</strong> (mostra selo <code>FO⇄RJ</code> na linha)</span>
+      </label>
+    `;
+    if (l.stpBlocked) {
+      html += `<div class="box-info box-stp"><strong>Redundância RSTP:</strong> Porta em standby em operação normal para evitar loop L2. Se a rota principal falhar, o RSTP desbloqueia este link.</div>`;
+    }
+    if (editMode) {
+      html += `<button class="power-btn turn-off" onclick="deleteLink('${l.id}')">🗑 Excluir esta Conexão</button>`;
+    }
+    body.innerHTML = html;
+    return;
+  }
+
+  if (selectedNodeId) {
+    const n = nodeMap[selectedNodeId];
+    if (!n) { selectedNodeId = null; return render(); }
+    const isOff = offlineSet.has(n.id);
+    const isManual = manualOff.has(n.id);
+
+    titleEl.textContent = n.name;
+    modelEl.textContent = n.model;
+    statusEl.textContent = isOff ? (isManual ? 'Desligado (Manual)' : 'Offline (Sem rota)') : 'Online';
+    statusEl.className = `status-pill ${isOff ? 'status-offline' : 'status-online'}`;
+
+    let html = '';
+    if (n.type !== 'ap') {
+      html += `
+        <button class="power-btn ${isManual ? 'turn-on' : 'turn-off'}" onclick="togglePower('${n.id}')">
+          ${isManual ? '⚡ Ligar Equipamento' : '⏻ Desligar Equipamento (Simular Falha)'}
+        </button>
+      `;
+    }
+
+    if (n.warn) html += `<div class="box-info box-warn"><strong>Alerta NOC:</strong> ${n.warn}</div>`;
+    if (n.type === 'radio') {
+      html += `<div class="box-info box-rf"><strong>Telemetria RF:</strong> Freq ${n.freq || '5745 MHz'} • Sinal <strong>${n.rssi || '-58 dBm'}</strong> • SNR <strong>${n.snr || '31 dB'}</strong> • CCQ <strong>${n.ccq || '98.5%'}</strong> • Banda <strong>${n.throughput || '350 Mbps'}</strong>.</div>`;
+    }
+    if (n.type === 'converter') {
+      html += `<div class="box-info box-media"><strong>Conversor de Fibra:</strong> Mídia ${n.fiberType || 'Fibra Óptica ↔ RJ45 1000Base-T'} • Potência RX <strong>${n.rxPower || '-9.4 dBm'}</strong> / TX <strong>${n.txPower || '-4.2 dBm'}</strong>.</div>`;
+    }
+
+    html += `
+      <div class="meta-grid">
+        <div class="meta-box"><label>IP / Endereço</label><span>${n.ip}</span></div>
+        <div class="meta-box"><label>Firmware / Mídia</label><span>${n.fw}</span></div>
+        <div class="meta-box"><label>Uptime</label><span>${n.uptime}</span></div>
+        <div class="meta-box"><label>Classe</label><span>${n.type.toUpperCase()}</span></div>
+      </div>
+      ${canEdit() ? `
+      <div class="ip-edit-card">
+        <label for="ins-ip-input">Alterar IP do Equipamento</label>
+        <div class="ip-edit-row">
+          <input id="ins-ip-input" type="text" value="${String(n.ip || '').replace(/"/g, '&quot;')}" placeholder="Ex: 192.168.2.150" />
+          <button onclick="updateNodeIp('${n.id}')">Salvar IP</button>
+        </div>
+        <div class="ip-edit-note">${authState.role === 'admin' ? 'Salva no painel e sincroniza direto no <code>coletor-v2.js</code>.' : 'Salva no painel e no <code>localStorage</code>.'}</div>
+      </div>` : ''}
+    `;
+
+    if (!isOff && (typeof n.cpu === 'number' || typeof n.mem === 'number' || typeof n.temp === 'number' || typeof n.latency === 'number')) {
+      const cpu = n.cpu ?? 18;
+      const mem = n.mem ?? 38;
+      const temp = n.temp ?? 42;
+      const lat = typeof n.latency === 'number' ? `${n.latency} ms` : `${temp}°C`;
+      const thirdLbl = typeof n.latency === 'number' ? 'Ping' : 'Temp';
+      html += `
+        <div class="telemetry-grid">
+          <div class="tel-box">
+            <label>CPU</label><strong>${cpu}%</strong>
+            <div class="bar-wrap"><div class="bar-fill" style="width:${Math.min(100, cpu)}%"></div></div>
+          </div>
+          <div class="tel-box">
+            <label>Memória</label><strong>${mem}%</strong>
+            <div class="bar-wrap"><div class="bar-fill" style="width:${Math.min(100, mem)}%"></div></div>
+          </div>
+          <div class="tel-box">
+            <label>${thirdLbl}</label><strong>${lat}</strong>
+            <div class="bar-wrap"><div class="bar-fill" style="width:${typeof n.latency === 'number' ? Math.min(100, n.latency * 2) : Math.min(100, temp)}%"></div></div>
+          </div>
+        </div>
+      `;
+    }
+
+    if ((n.ports || 0) > 0 || (n.sfp || 0) > 0) {
+      const portMap = {};
+      for (const l of links) {
+        const isCut = cutLinks.has(l.id);
+        const isStpUp = activeStpLinks.has(l.id);
+        const isStpBlk = l.stpBlocked && !isStpUp;
+
+        if (l.to === n.id && typeof l.toPort === 'number') {
+          const other = nodeMap[l.from];
+          let role = other.type === 'gateway' ? 'p-utm' : (other.type === 'radio' ? 'p-radio' : (other.type === 'converter' ? 'p-media' : 'p-uplink'));
+          if (isStpBlk) role = 'p-stp-blk';
+          if (isStpUp) role = 'p-stp-up';
+          portMap[l.toPort] = {
+            role,
+            text: `Porta ${l.toPort} (${l.speed.toUpperCase()}) ↔ <strong>${other.name}</strong> ${isCut ? '[CORTADA]' : isStpUp ? '[⚡ STP SUBIU!]' : isStpBlk ? '[Bloqueada pelo STP]' : ''}`,
+            target: other.id
+          };
+        }
+        if (l.from === n.id && typeof l.fromPort === 'number') {
+          const other = nodeMap[l.to];
+          let role = other.type === 'ap' ? 'p-ap' : (other.type === 'radio' ? 'p-radio' : (other.type === 'converter' ? 'p-media' : 'p-switch'));
+          if (isStpBlk) role = 'p-stp-blk';
+          if (isStpUp) role = 'p-stp-up';
+          portMap[l.fromPort] = {
+            role,
+            text: `Porta ${l.fromPort} (${l.speed.toUpperCase()}) ↔ <strong>${other.name}</strong> ${isCut ? '[CORTADA]' : isStpUp ? '[⚡ STP SUBIU!]' : isStpBlk ? '[Bloqueada pelo STP]' : ''}`,
+            target: other.id
+          };
+        }
+      }
+
+      let rjHtml = '';
+      for (let p = 1; p <= (n.ports || 0); p++) {
+        const info = portMap[p];
+        const warnCls = (n.id === 'sw_port' && p === 22) ? 'p-warn' : '';
+        const cls = info ? `port active-port ${info.role} ${warnCls}` : `port ${warnCls}`;
+        const msg = info ? info.text : `Porta ${p}: Endpoint / Livre`;
+        rjHtml += `<div class="${cls}" onmouseenter="setPortTip('${msg.replace(/'/g, "\\'")}')" onclick="${info ? `selectNode('${info.target}')` : ''}">${p}</div>`;
+      }
+
+      let sfpHtml = '';
+      const sfpStart = (n.ports || 0) > 0 ? 25 : 1;
+      for (let i = 0; i < (n.sfp || 0); i++) {
+        const p = sfpStart + i;
+        const info = portMap[p];
+        const cls = info ? `port active-port ${info.role}` : 'port';
+        const msg = info ? info.text : `SFP ${p}: Livre`;
+        sfpHtml += `<div class="${cls}" onmouseenter="setPortTip('${msg.replace(/'/g, "\\'")}')" onclick="${info ? `selectNode('${info.target}')` : ''}">${p}</div>`;
+      }
+
+      html += `
+        <div class="chassis-card">
+          <div class="chassis-title">
+            <span>Raio-X de Portas &amp; Interfaces</span>
+            <small>Laranja tracejado = STP Standby</small>
+          </div>
+          <div class="switch-bezel">
+            ${(n.ports || 0) > 0 ? `<div class="rj45-grid">${rjHtml}</div>` : ''}
+            ${(n.sfp || 0) > 0 ? `<div class="sfp-grid">${sfpHtml}</div>` : ''}
+          </div>
+          <div class="port-tooltip" id="port-tip">Passe o mouse em uma porta iluminada para detalhes.</div>
+        </div>
+      `;
+    }
+
+    const conns = links.filter(l => l.from === n.id || l.to === n.id);
+    if (conns.length) {
+      html += `<div class="conn-list">`;
+      for (const l of conns) {
+        const isFrom = l.from === n.id;
+        const other = nodeMap[isFrom ? l.to : l.from];
+        const pHere = isFrom ? l.fromPort : l.toPort;
+        const isStpUp = activeStpLinks.has(l.id);
+        html += `
+          <div class="conn-item" onclick="selectLink('${l.id}')">
+            <div>
+              <strong>${other.name}</strong>
+              <small>Porta ${pHere} • ${l.speed.toUpperCase()} ${l.stpBlocked ? (isStpUp ? '• ⚡ FAILOVER ATIVO' : '• STP Standby') : ''}</small>
+            </div>
+            <span>⚙</span>
+          </div>
+        `;
+      }
+      html += `</div>`;
+    }
+
+    if (editMode && n.id !== 'utm') {
+      html += `<button class="power-btn turn-off" onclick="deleteNode('${n.id}')">🗑 Remover Equipamento</button>`;
+    }
+
+    body.innerHTML = html;
+    return;
+  }
+
+  if (editMode) {
+    titleEl.textContent = 'Editor NOC / Topologia';
+    modelEl.textContent = 'Adicione Switches, APs, Conversores de Fibra e Rádios quando quiser';
+    statusEl.textContent = 'Modo Edição';
+    statusEl.className = 'status-pill status-stp';
+
+    const opts = nodes.map(n => `<option value="${n.id}">${n.name}</option>`).join('');
+    body.innerHTML = `
+      <div class="editor-card">
+        <h3>+ Adicionar Nó (Switch, AP, Rádio, Conversor)</h3>
+        <input id="new-name" placeholder="Nome (ex: Radio_PtP_Balanca ou Conv_Fibra_02)" />
+        <div class="editor-row">
+          <select id="new-type">
+            <option value="switch">Switch (Rack)</option>
+            <option value="ap">Access Point (Disco)</option>
+            <option value="radio">Rádio / Antena (PtP/PtMP)</option>
+            <option value="converter">Conversor de Fibra (Mídia)</option>
+            <option value="edge">Roteador / Edge</option>
+          </select>
+          <input id="new-model" placeholder="Modelo (ex: PowerBeam 5AC / MC-1000WDM)" />
+        </div>
+        <div class="editor-row-3">
+          <input id="new-ip" placeholder="IP (ex: 192.168.80.10)" />
+          <input id="new-ports" type="number" value="24" placeholder="Portas" />
+          <input id="new-extra" placeholder="RSSI / dBm (ex: -57 dBm)" />
+        </div>
+        <button onclick="addNode()">Adicionar ao Mapa</button>
+      </div>
+
+      <div class="editor-card">
+        <h3>+ Conectar Equipamentos</h3>
+        <div class="editor-row">
+          <select id="lnk-from">${opts}</select>
+          <select id="lnk-to">${opts}</select>
+        </div>
+        <div class="editor-row">
+          <input id="lnk-p1" placeholder="Porta Origem (ex: 25, SFP1, RF-5G)" value="1" />
+          <input id="lnk-p2" placeholder="Porta Destino (ex: RJ45, LAN0, 25)" value="25" />
+        </div>
+        <div class="editor-row">
+          <select id="lnk-speed">
+            <option value="fiber">Fibra Óptica (SFP 1G/10G)</option>
+            <option value="media">Conversor Fibra↔RJ45</option>
+            <option value="radio">Enlace Via Rádio (PtP/PtMP)</option>
+            <option value="gbe">Cobre GbE (1 Gbps)</option>
+            <option value="fe">Cobre FE (100 Mbps)</option>
+          </select>
+          <select id="lnk-stp">
+            <option value="0">Link Primário (Ativo)</option>
+            <option value="1">Redundante (STP Standby)</option>
+          </select>
+        </div>
+        <label class="check-row">
+          <input type="checkbox" id="lnk-mc" />
+          <span>Tem conversor de fibra neste trecho (selo <code>FO⇄RJ</code>)</span>
+        </label>
+        <button onclick="addLink()">Criar Conexão</button>
+      </div>
+
+      <div class="editor-card">
+        <h3>JSON / Servidor</h3>
+        ${authState.role === 'admin' ? `<button onclick="saveTopologyToServer()" style="background:rgba(16,185,129,0.16); border-color:var(--gbe); color:#6ee7b7; font-weight:600;">☁ Salvar no Servidor (coletor-v2.js)</button>` : ''}
+        <div class="editor-row">
+          <button onclick="exportJSON()">⬇ Exportar JSON</button>
+          <button onclick="restoreDefaults()">↺ Restaurar Padrão</button>
+        </div>
+      </div>
+    `;
+  } else {
+    const logsHtml = eventLogs.map(ev =>
+      `<div class="log-row ${ev.cls}"><strong>[${ev.ts}]</strong> ${ev.msg}</div>`
+    ).join('');
+
+    body.innerHTML = `
+      <div class="noc-card">
+        <h3><span>Conexão de Telemetria Real (Online)</span><small style="color:var(--muted)">coletor.js</small></h3>
+        <div class="editor-row">
+          <select id="tel-mode">
+            <option value="sim" ${telemetryCfg.mode === 'sim' ? 'selected' : ''}>Modo Simulado</option>
+            <option value="poll" ${telemetryCfg.mode === 'poll' ? 'selected' : ''}>Polling JSON (HTTP/HTTPS)</option>
+          </select>
+          <input id="tel-int" type="number" min="5" value="${telemetryCfg.intervalSec || 15}" placeholder="Intervalo (s)" />
+        </div>
+        <input id="tel-url" value="${telemetryCfg.url || ''}" placeholder="URL (ex: https://seu-tunel/status.json)" />
+        <input id="tel-token" type="password" value="${telemetryCfg.token || ''}" placeholder="Bearer Token (opcional)" />
+        <button onclick="applyTelemetrySettings()">Aplicar &amp; Conectar</button>
+      </div>
+
+      <div class="noc-card">
+        <h3><span>Cenários de Simulação NOC</span><small style="color:var(--muted)">1 clique</small></h3>
+        <div class="editor-row">
+          <button onclick="simScenario('ring_break')">✂ Romper Anel Fibra</button>
+          <button onclick="simScenario('core_out')">⏻ Queda Switch_Core</button>
+        </div>
+        <div class="editor-row">
+          <button onclick="resetSim()">↺ Limpar Falhas</button>
+          <button onclick="exportJSON()">⬇ Exportar JSON</button>
+        </div>
+      </div>
+
+      <div class="noc-card">
+        <h3><span>Feed de Eventos NOC</span><small style="color:var(--muted)">Tempo real</small></h3>
+        <div class="log-feed">${logsHtml}</div>
+      </div>
+
+      <div class="box-info box-rf">
+        <strong>Original 100% preservado:</strong> Todos os ${nodes.length} nós e ${links.length} enlaces do seu arquivo <code>topologia-alcoolvale.json</code> foram mantidos com as coordenadas exatas. Conecte seu <code>coletor.js</code> acima para monitoramento real ou use <code>window.NOC_API.ingestTelemetry(payload)</code>.
+      </div>
+    `;
+  }
+}
+
+window.simScenario = (mode) => {
+  resetSim();
+  if (mode === 'ring_break') {
+    cutLinks.add('l_fib_baant');
+    pushLog('crit', 'Simulação: fibra entre Switch_Fibra_DC e Switch_Ba_Antiga rompida.');
+  } else if (mode === 'core_out') {
+    manualOff.add('sw_core');
+    pushLog('crit', 'Simulação: Switch_Core_DC desligado.');
+  }
+  render();
+};
+
+window.setPortTip = (html) => { const el = document.getElementById('port-tip'); if (el) el.innerHTML = html; };
+window.selectNode = (id) => { selectedLinkId = null; selectedNodeId = id; render(); };
+window.selectLink = (id) => { selectedNodeId = null; selectedLinkId = id; render(); };
+const IPV4_RE = /^(25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)(\.(25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)){3}$/;
+
+window.updateNodeIp = (id) => {
+  const n = nodes.find(x => x.id === id);
+  const inp = document.getElementById('ins-ip-input');
+  if (!n || !inp) return;
+  const nextIp = inp.value.trim();
+  if (!IPV4_RE.test(nextIp)) {
+    alert('Informe um IPv4 válido (ex: 192.168.2.150).');
+    inp.focus();
+    return;
+  }
+  const prevIp = n.ip;
+  if (prevIp === nextIp) return;
+  n.ip = nextIp;
+  saveData();
+  pushLog('warn', `IP de ${n.name} alterado de ${prevIp} para ${nextIp}. Exporte o JSON para atualizar o coletor.`);
+  render();
+};
+
+window.togglePower = (id) => {
+  if (manualOff.has(id)) {
+    manualOff.delete(id);
+    pushLog('info', `Equipamento ${id} religado.`);
+  } else {
+    manualOff.add(id);
+    pushLog('crit', `Equipamento ${id} desligado manualmente.`);
+  }
+  render();
+};
+
+window.toggleLinkConverter = (id) => {
+  const l = links.find(x => x.id === id);
+  if (!l) return;
+  l.hasConverter = !l.hasConverter;
+  pushLog('info', `Conversor inline (FO⇄RJ) ${l.hasConverter ? 'ativado' : 'removido'} no enlace ${l.from} ↔ ${l.to}.`);
+  saveData();
+  render();
+};
+
+window.toggleCutLink = (id) => {
+  if (cutLinks.has(id)) {
+    cutLinks.delete(id);
+    pushLog('info', `Enlace ${id} restabelecido.`);
+  } else {
+    cutLinks.add(id);
+    pushLog('crit', `Enlace ${id} interrompido/cortado.`);
+  }
+  render();
+};
+
+window.addNode = () => {
+  const name = document.getElementById('new-name').value.trim();
+  if (!name) return alert('Informe o nome do equipamento.');
+  const type = document.getElementById('new-type').value;
+  const model = document.getElementById('new-model').value.trim() || (
+    type === 'ap' ? 'U6 Pro' :
+    type === 'radio' ? 'PowerBeam 5AC Gen2' :
+    type === 'converter' ? 'MC-1000WDM' : 'USW 24 G2'
+  );
+  const ip = document.getElementById('new-ip').value.trim() || '192.168.2.x';
+  const ports = (type === 'ap' || type === 'radio') ? 1 : (parseInt(document.getElementById('new-ports').value, 10) || 24);
+  const extra = document.getElementById('new-extra').value.trim();
+
+  const item = {
+    id: 'n_' + Date.now(), name, type, model, ip, fw: '-', uptime: 'Novo',
+    x: 780, y: 260, ports, sfp: type === 'switch' ? 2 : (type === 'converter' ? 1 : 0)
+  };
+  if (type === 'radio') item.rssi = extra || '-58 dBm';
+  if (type === 'converter') item.rxPower = extra || '-9.2 dBm';
+
+  nodes.push(item);
+  pushLog('info', `Nó adicionado ao NOC: ${name} (${type}).`);
+  saveData();
+  render();
+};
+
+window.addLink = () => {
+  const from = document.getElementById('lnk-from').value;
+  const to = document.getElementById('lnk-to').value;
+  if (from === to) return alert('Escolha equipamentos diferentes.');
+  const p1raw = document.getElementById('lnk-p1').value.trim();
+  const p2raw = document.getElementById('lnk-p2').value.trim();
+  const fromPort = isNaN(Number(p1raw)) ? p1raw : Number(p1raw);
+  const toPort = isNaN(Number(p2raw)) ? p2raw : Number(p2raw);
+  const speed = document.getElementById('lnk-speed').value;
+  links.push({
+    id: 'l_' + Date.now(),
+    from, to,
+    fromPort, toPort,
+    speed,
+    stpBlocked: document.getElementById('lnk-stp').value === '1',
+    hasConverter: document.getElementById('lnk-mc').checked
+  });
+  pushLog('info', `Conexão criada: ${from} ↔ ${to} (${speed.toUpperCase()}).`);
+  saveData();
+  render();
+};
+
+window.deleteNode = (id) => {
+  nodes = nodes.filter(n => n.id !== id);
+  links = links.filter(l => l.from !== id && l.to !== id);
+  selectedNodeId = null;
+  saveData();
+  render();
+};
+
+window.deleteLink = (id) => {
+  links = links.filter(l => l.id !== id);
+  selectedLinkId = null;
+  saveData();
+  render();
+};
+
+window.exportJSON = () => {
+  const blob = new Blob([JSON.stringify({ nodes, links, logs: eventLogs }, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'topologia-alcoolvale.json';
+  a.click();
+};
+
+window.restoreDefaults = () => {
+  if (!confirm('Restaurar a topologia original da Alcoolvale?')) return;
+  localStorage.removeItem(STORAGE_KEY);
+  loadData();
+  resetSim();
+};
+
+window.NOC_API = {
+  ingestTelemetry(payload = {}) {
+    document.getElementById('kpi-live-state').textContent = 'ONLINE';
+    if (Array.isArray(payload.offlineIds)) {
+      manualOff.clear();
+      nodes.forEach(n => { if (n.baseOffline) manualOff.add(n.id); });
+      payload.offlineIds.forEach(id => manualOff.add(id));
+    }
+    if (Array.isArray(payload.cutLinkIds)) {
+      cutLinks.clear();
+      payload.cutLinkIds.forEach(id => cutLinks.add(id));
+    }
+    if (payload.nodeMetrics && typeof payload.nodeMetrics === 'object') {
+      nodes.forEach(n => {
+        if (payload.nodeMetrics[n.id]) Object.assign(n, payload.nodeMetrics[n.id]);
+      });
+    }
+    if (payload.eventMessage) pushLog(payload.eventLevel || 'info', payload.eventMessage);
+    render();
+  }
+};
+
+function setFilter(mode) {
+  filterMode = mode;
+  document.getElementById('btn-all').classList.toggle('active', mode === 'all');
+  document.getElementById('btn-sw').classList.toggle('active', mode === 'switches');
+  render();
+}
+
+function toggleNocStream() {
+  nocLive = !nocLive;
+  document.getElementById('btn-noc').classList.toggle('active', nocLive);
+}
+
+function toggleDiag() {
+  diagMode = !diagMode;
+  document.getElementById('btn-diag').classList.toggle('active', diagMode);
+  render();
+}
+
+function toggleEditMode() {
+  editMode = !editMode;
+  document.getElementById('btn-edit').classList.toggle('active', editMode);
+  document.getElementById('edit-banner').classList.toggle('show', editMode);
+  selectedNodeId = null;
+  selectedLinkId = null;
+  render();
+}
+
+function resetSim() {
+  manualOff.clear();
+  cutLinks.clear();
+  nodes.forEach(n => { if (n.baseOffline) manualOff.add(n.id); });
+  selectedNodeId = null;
+  selectedLinkId = null;
+  render();
+}
+
+setInterval(() => {
+  if (!nocLive || telemetryCfg.mode === 'poll') return;
+  nodes.forEach(n => {
+    if (typeof n.cpu === 'number' && !manualOff.has(n.id)) {
+      const delta = Math.floor(Math.random() * 5) - 2;
+      n.cpu = Math.max(5, Math.min(88, n.cpu + delta));
+    }
+  });
+  if (!selectedNodeId && !selectedLinkId && !editMode) render();
+}, 4000);
+
+let panX = 0, panY = 0, scale = 1, panDrag = false, startX = 0, startY = 0;
+let dragNodeId = null;
+const wrap = document.getElementById('canvas-wrap');
+const vp = document.getElementById('viewport');
+const svg = document.getElementById('topo');
+
+function applyTransform() {
+  vp.setAttribute('transform', `translate(${panX}, ${panY}) scale(${scale})`);
+}
+
+wrap.addEventListener('mousedown', (e) => {
+  if (e.target.closest('.node') || e.target.closest('.link-hit')) return;
+  panDrag = true;
+  startX = e.clientX - panX;
+  startY = e.clientY - panY;
+});
+
+window.addEventListener('mousemove', (e) => {
+  if (dragNodeId) {
+    const pt = svg.createSVGPoint();
+    pt.x = e.clientX;
+    pt.y = e.clientY;
+    const ctm = vp.getScreenCTM().inverse();
+    const loc = pt.matrixTransform(ctm);
+    const n = nodes.find(x => x.id === dragNodeId);
+    if (n) {
+      n.x = Math.round(loc.x);
+      n.y = Math.round(loc.y);
+      render();
+    }
+    return;
+  }
+  if (!panDrag) return;
+  panX = e.clientX - startX;
+  panY = e.clientY - startY;
+  applyTransform();
+});
+
+window.addEventListener('mouseup', () => {
+  if (dragNodeId) {
     dragNodeId = null;
     saveData();
   }
