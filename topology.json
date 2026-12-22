@@ -444,6 +444,19 @@
       "y": -70,
       "ports": 24,
       "sfp": 0
+    },
+    {
+      "id": "n_1797961947754",
+      "name": "Teste",
+      "type": "switch",
+      "model": "Genérico",
+      "ip": "192.168.2.22",
+      "fw": "-",
+      "uptime": "-",
+      "x": 900,
+      "y": 320,
+      "ports": 24,
+      "sfp": 2
     }
   ],
   "links": [
